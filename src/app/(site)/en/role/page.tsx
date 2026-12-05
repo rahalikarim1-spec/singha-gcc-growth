@@ -1,4 +1,4 @@
-import { Architecture } from '@/components/art';
+import Image from 'next/image';
 import { Reveal } from '@/components/Reveal';
 import { Btn, TextLink, Positioning } from '@/components/ui';
 import { RoleJourney } from '@/components/growth';
@@ -11,8 +11,11 @@ export default function Role() {
   return (
     <>
       <header className="phead">
-        <div className="art"><Architecture tone="blue" uid="rolh" /></div>
+        <div className="art phead-img role">
+          <Image src="/images/my-role-hero.webp" alt="" fill priority fetchPriority="high" sizes="100vw" />
+        </div>
         <div className="grain" aria-hidden="true" />
+        <p className="hero-credit">Illustrative professional workspace.</p>
         <div className="wrap">
           <span className="eyebrow" style={{ color: '#93b4ff' }}>My role &amp; deliverables</span>
           <h1 className="display h-xl" style={{ maxWidth: '20ch' }}>From market intelligence to <em>qualified opportunities.</em></h1>

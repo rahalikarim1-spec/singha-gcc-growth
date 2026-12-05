@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: 'A strategic market expansion proposal prepared for Singha Estate. Private proposal — not an official Singha Estate website.',
   robots: { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true },
 };
-export const viewport: Viewport = { themeColor: '#0b1a2f' };
+export const viewport: Viewport = { themeColor: '#0b1a2f', viewportFit: 'cover' };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (

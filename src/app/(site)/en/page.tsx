@@ -72,7 +72,12 @@ export default function Home() {
             </Reveal>
           </div>
           <Reveal image>
-            <Media className="frame ar-4x5" src={media.homeFacade.src} alt={media.homeFacade.alt} art={<><Facade seed={5} /><span className="tag">Illustrative architectural imagery</span></>} />
+            <figure className="gccfig">
+              <div className="frame ar-4x5">
+                <Image src="/images/gcc-investor-opportunity.webp" alt="Gulf investor overlooking a Bangkok-inspired skyline from a premium residential interior." fill loading="lazy" sizes="(max-width: 900px) 92vw, 40vw" />
+              </div>
+              <figcaption className="caption">Illustrative investor lifestyle visual.</figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>

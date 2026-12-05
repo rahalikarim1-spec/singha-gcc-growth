@@ -1036,8 +1036,6 @@ body { font-size: 16px; line-height: 1.6; background: var(--porcelain); color: v
 @media (prefers-reduced-motion: reduce) { .de-merge .p.on { animation: none; } .aw-steps .bar i { transition: none; } }
 
 /* ---- final corrections ---- */
-.fnav { transition: opacity .3s var(--ease), transform .3s var(--ease); }
-.fnav.wait:not(:focus-within) { opacity: 0; pointer-events: none; transform: translateY(8px); }
 .posit { display: grid; gap: 2px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--bronze); max-width: 640px; }
 .posit b { font-family: var(--f-display), sans-serif; font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
 .posit > span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--bronze-deep); }
@@ -1047,19 +1045,6 @@ body { font-size: 16px; line-height: 1.6; background: var(--porcelain); color: v
 .posit.dark { background: rgba(255,255,255,.06); border-color: var(--line-dark); border-left-color: #93b4ff; }
 .posit.dark b { color: #fff; } .posit.dark > span { color: #93b4ff; } .posit.dark li { color: #c4cbd6; border-right-color: rgba(255,255,255,.2); }
 @media (max-width: 560px) { .posit li { border-right: 0; margin-right: 0; padding-right: 14px; } }
-
-/* compact floating controls: icon only at rest, label on hover / focus / open */
-.fnav-btn { width: 44px; height: 44px; padding: 0; justify-content: center; gap: 0; overflow: hidden; transition: width .25s var(--ease), background .25s; }
-.fnav-btn .lbl { max-width: 0; opacity: 0; white-space: nowrap; transition: max-width .25s var(--ease), opacity .2s, margin .25s; }
-.fnav-btn:hover, .fnav-btn:focus-visible, .fnav-btn[aria-expanded='true'] { width: auto; padding: 0 16px 0 14px; gap: 10px; }
-.fnav-btn:hover .lbl, .fnav-btn:focus-visible .lbl, .fnav-btn[aria-expanded='true'] .lbl { max-width: 160px; opacity: 1; }
-@media (max-width: 560px) { .fnav .fnav-btn, .fnav .fnav-btn.fp-btn { width: 44px; padding: 0; } .fnav .fnav-btn[aria-expanded='true'] { width: auto; padding: 0 14px 0 12px; } }
-@media (max-width: 560px) {
-  .fnav { right: 8px; bottom: 8px; } .fnav.fpart { left: 8px; }
-  .fnav .fnav-btn, .fnav .fnav-btn.fp-btn { width: 40px; height: 40px; opacity: .72; }
-  .fnav .fnav-btn[aria-expanded='true'], .fnav .fnav-btn:focus-visible { opacity: 1; height: 44px; }
-  .fnav-panel { bottom: 52px; }
-}
 
 /* ---- homepage hero image ---- */
 .hero .hero-img { background: var(--midnight); }
@@ -1079,3 +1064,30 @@ body { font-size: 16px; line-height: 1.6; background: var(--porcelain); color: v
   .phead .phead-img img { object-position: 80% 56%; }
   .phead:has(.phead-img)::after { background: linear-gradient(90deg, rgba(8,19,36,.8) 0%, rgba(8,19,36,.6) 55%, rgba(8,19,36,.32) 100%), linear-gradient(180deg, rgba(8,19,36,.4), transparent 30%); }
 }
+
+/* ---- growth strategy hero image ---- */
+.phead .phead-img.strat img { object-position: 62% 58%; }
+@media (max-width: 640px) { .phead .phead-img.strat img { object-position: 74% 60%; } }
+.phead:has(.phead-img.strat)::after { background: linear-gradient(90deg, rgba(8,19,36,.88) 0%, rgba(8,19,36,.74) 34%, rgba(8,19,36,.4) 56%, rgba(8,19,36,.06) 80%), linear-gradient(180deg, rgba(8,19,36,.5), transparent 28%), linear-gradient(0deg, rgba(8,19,36,.4), transparent 30%); }
+@media (max-width: 640px) { .phead:has(.phead-img.strat)::after { background: linear-gradient(90deg, rgba(8,19,36,.84) 0%, rgba(8,19,36,.7) 60%, rgba(8,19,36,.5) 100%), linear-gradient(0deg, rgba(8,19,36,.45), transparent 35%); } }
+
+/* ---- GCC opportunity image ---- */
+.gccfig { margin: 0; }
+.gccfig .frame img { object-fit: cover; object-position: 50% 30%; }
+.gccfig figcaption { margin-top: 8px; }
+@media (max-width: 900px) { .gccfig { max-width: 520px; } }
+
+/* ---- persistent floating controls: always visible, fixed to the viewport ---- */
+.fnav { position: fixed; right: 24px; bottom: 24px; z-index: 140; opacity: 1; transform: none; transition: none; }
+.fnav.fpart { right: auto; left: 24px; }
+.footer { padding-bottom: 96px; }
+.a-site { padding-bottom: 72px; }
+@media (max-width: 640px) {
+  .fnav { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .fnav.fpart { right: auto; left: max(12px, env(safe-area-inset-left)); }
+}
+
+/* ---- my role hero image ---- */
+.phead .phead-img.role img { object-position: 82% 50%; }
+.phead:has(.phead-img.role)::after { background: linear-gradient(90deg, rgba(8,19,36,.86) 0%, rgba(8,19,36,.62) 40%, rgba(8,19,36,.12) 68%, rgba(8,19,36,0) 85%), linear-gradient(180deg, rgba(8,19,36,.4), transparent 26%); }
+@media (max-width: 640px) { .phead .phead-img.role img { object-position: 86% 50%; } .phead:has(.phead-img.role)::after { background: linear-gradient(90deg, rgba(8,19,36,.9) 0%, rgba(8,19,36,.8) 60%, rgba(8,19,36,.66) 100%); } }

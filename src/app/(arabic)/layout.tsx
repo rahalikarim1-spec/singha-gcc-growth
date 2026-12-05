@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Illustrative Arabic investor landing page prepared as part of a proposal for Singha Estate. Not an official Singha Estate website.',
   robots: { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true },
 };
-export const viewport: Viewport = { themeColor: '#0b1a2f', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0b1a2f', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function ArabicLayout({ children }: { children: React.ReactNode }) {
   return (

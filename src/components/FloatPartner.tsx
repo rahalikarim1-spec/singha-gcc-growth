@@ -1,26 +1,25 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useHeroClear } from './useHeroClear';
 import { partnershipCentre } from '@/data/commercial';
 
 /** Second floating control (bottom-left): the Partnership Centre. Only one floating panel is open at a time. */
 export function FloatPartner() {
   const [open, setOpen] = useState(false);
-  const wait = useHeroClear();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     window.dispatchEvent(new CustomEvent('float-open', { detail: 'partner' }));
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector<HTMLElement>('.fnav-btn')?.focus(); } };
     const onDoc = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
     const onOther = (e: Event) => { if ((e as CustomEvent).detail !== 'partner') setOpen(false); };
+    box.current?.querySelector<HTMLElement>('.fnav-panel a, .fnav-panel button')?.focus({ preventScroll: true });
     document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDoc); window.addEventListener('float-open', onOther);
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDoc); window.removeEventListener('float-open', onOther); };
   }, [open]);
   const close = () => setOpen(false);
   return (
-    <div className={`fnav fpart ${wait ? 'wait' : ''}`} ref={box}>
+    <div className="fnav fpart" ref={box}>
       {open && (
         <div className="fnav-panel" role="dialog" aria-label="Partnership Centre">
           <div className="fp-head"><span>Wadhah Belhassen · Arabic Market Asia</span><h3>Partnership Centre</h3></div>
@@ -32,9 +31,9 @@ export function FloatPartner() {
           </div>
         </div>
       )}
-      <button className="fnav-btn fp-btn" aria-expanded={open} aria-haspopup="dialog" aria-label={open ? 'Close' : 'Work With Me'} onClick={() => setOpen(!open)}>
+      <button className="fnav-btn fp-btn" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{open ? <path d="M3 3l10 10M13 3L3 13" /> : <><circle cx="8" cy="5" r="2.6" /><path d="M2.6 14c.4-3 2.5-4.6 5.4-4.6s5 1.6 5.4 4.6" /></>}</svg>
-        <span className="lbl">{open ? 'Close' : 'Work With Me'}</span>
+        {open ? 'Close' : 'Work With Me'}
       </button>
     </div>
   );

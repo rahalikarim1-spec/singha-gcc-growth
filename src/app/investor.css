@@ -222,3 +222,14 @@
 
 /* Keep hero copy clear of the floating Sections button */
 .a-hero { padding-bottom: max(clamp(40px, 6cqw, 80px), 88px); }
+
+/* ---- THE EXTRO hero image (RTL: tower on the left, copy on the right) ---- */
+.a-art.img img { object-fit: cover; object-position: 30% 50%; }
+.a-hero:has(.a-art.img)::after { background: linear-gradient(270deg, rgba(8,19,36,.3) 0%, rgba(8,19,36,.1) 45%, rgba(8,19,36,0) 70%), linear-gradient(0deg, rgba(8,19,36,.45), transparent 38%); }
+.a-cap .en-line { margin-top: 6px; padding: 4px 8px; max-width: 260px; font-size: 11px; line-height: 1.45; background: rgba(8,19,36,.6); color: #dbe6f7; text-align: left; }
+@container ar (max-width: 720px) {
+  .a-art.img img { object-position: 44% 50%; }
+  .a-hero:has(.a-art.img)::after { background: linear-gradient(270deg, rgba(8,19,36,.58) 0%, rgba(8,19,36,.34) 45%, rgba(8,19,36,.06) 100%), linear-gradient(0deg, rgba(8,19,36,.55), transparent 45%); }
+}
+.a-hero:has(.a-art.img) h1, .a-hero:has(.a-art.img) .a-lede { text-shadow: 0 1px 18px rgba(4,10,20,.65); }
+@container ar (max-width: 720px) { .a-cap { top: 14px; bottom: auto; inset-inline-end: auto; inset-inline-start: 20px; text-align: left; } }

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Architecture, GulfMap } from '@/components/art';
 import { Reveal } from '@/components/Reveal';
 import { Btn, TextLink, RoleTag } from '@/components/ui';
@@ -13,8 +14,11 @@ export default function Strategy() {
   return (
     <>
       <header className="phead">
-        <div className="art"><Architecture tone="blue" uid="sh" /></div>
+        <div className="art phead-img strat">
+          <Image src="/images/growth-strategy-hero.webp" alt="" fill priority fetchPriority="high" sizes="100vw" />
+        </div>
         <div className="grain" aria-hidden="true" />
+        <p className="hero-credit">Conceptual visual — not commercial activity or measured data.</p>
         <div className="wrap">
           <span className="eyebrow" style={{ color: '#93b4ff' }}>Growth Strategy</span>
           <h1 className="display h-xl" style={{ maxWidth: '18ch' }}>A complete path from discovery to <em>qualified investor engagement.</em></h1>

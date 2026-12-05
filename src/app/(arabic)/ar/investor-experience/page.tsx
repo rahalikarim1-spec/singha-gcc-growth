@@ -1,5 +1,6 @@
+import Image from 'next/image';
 import { Architecture, Facade } from '@/components/art';
-import { Shell, Frame } from '@/components/investor/Shell';
+import { Shell, Frame, En } from '@/components/investor/Shell';
 import { SiteNav, SiteFooter } from '@/components/investor/Chrome';
 import { Faq, OwnershipViz, ConsultForm } from '@/components/investor/interactive';
 import { notes } from '@/data/annotations';
@@ -18,7 +19,9 @@ export default async function InvestorPage({ searchParams }: { searchParams: Pro
 
       <Frame id="top" note={notes.hero} className="hero-ar">
         <div className="a-hero">
-          <div className="a-art"><Architecture tone="dusk" uid="ah" align="left" /></div>
+          <div className="a-art img">
+            <Image src="/images/the-extro-investor-hero.webp" alt="تصور بصري لمشروع THE EXTRO في منطقة فايا تاي – رانغ نام، بانكوك" fill priority fetchPriority="high" sizes="100vw" />
+          </div>
           <div className="a-grain" />
           <div className="a-in">
             <span className="a-eyebrow">بانكوك، تايلاند</span>
@@ -30,7 +33,7 @@ export default async function InvestorPage({ searchParams }: { searchParams: Pro
             </div>
             <p className="a-support">معلومات واضحة بالعربية، من اكتشاف العقار حتى فهم خطوات التملك والشراء.</p>
           </div>
-          <span className="a-cap">صورة توضيحية</span>
+          <span className="a-cap">تصور بصري مستوحى من المشروع<En>AI-enhanced visual inspired by the project — not an unmodified official photograph.</En></span>
         </div>
       </Frame>
 

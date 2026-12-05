@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useHeroClear } from './useHeroClear';
 import { usePathname } from 'next/navigation';
 import { useView } from './investor/ViewContext';
 
@@ -23,7 +22,6 @@ export function FloatNav() {
   const path = usePathname() || '/en';
   const { view, setView } = useView();
   const [open, setOpen] = useState(false);
-  const wait = useHeroClear();
   const box = useRef<HTMLDivElement>(null);
   const inv = path.startsWith('/ar/investor-experience');
   const main = path === '/ar/investor-experience';
@@ -34,16 +32,17 @@ export function FloatNav() {
   useEffect(() => {
     if (!open) return;
     window.dispatchEvent(new CustomEvent('float-open', { detail: 'sections' }));
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector<HTMLElement>('.fnav-btn')?.focus(); } };
     const onDoc = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
     const onOther = (e: Event) => { if ((e as CustomEvent).detail !== 'sections') setOpen(false); };
+    box.current?.querySelector<HTMLElement>('.fnav-panel a, .fnav-panel button')?.focus({ preventScroll: true });
     document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDoc); window.addEventListener('float-open', onOther);
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDoc); window.removeEventListener('float-open', onOther); };
   }, [open]);
   const close = () => setOpen(false);
 
   return (
-    <div className={`fnav ${wait ? 'wait' : ''}`} ref={box}>
+    <div className="fnav" ref={box}>
       {open && (
         <div className="fnav-panel" role="dialog" aria-label="Quick navigation">
           <h4>Proposal</h4>
@@ -69,9 +68,9 @@ export function FloatNav() {
           </div>
         </div>
       )}
-      <button className="fnav-btn" aria-expanded={open} aria-haspopup="dialog" aria-label={open ? 'Close' : 'Sections'} onClick={() => setOpen(!open)}>
+      <button className="fnav-btn" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{open ? <path d="M3 3l10 10M13 3L3 13" /> : <path d="M2 4h12M2 8h12M2 12h8" />}</svg>
-        <span className="lbl">{open ? 'Close' : 'Sections'}</span>
+        {open ? 'Close' : 'Sections'}
       </button>
     </div>
   );
