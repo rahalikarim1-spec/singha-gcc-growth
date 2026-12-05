@@ -7,8 +7,9 @@ const links = [
   { href: '/en', label: 'Overview', k: '01' },
   { href: '/en/research', label: 'Market Intelligence', k: '02' },
   { href: '/en/strategy', label: 'Growth Strategy', k: '03' },
-  { href: '/ar/investor-experience', label: 'Investor Experience', k: '04' },
-  { href: '/en/partnership', label: 'Partnership', k: '05' },
+  { href: '/en/role', label: 'My Role', k: '04' },
+  { href: '/ar/investor-experience', label: 'Investor Experience', k: '05' },
+  { href: '/en/partnership', label: 'Partnership', k: '06' },
 ];
 
 export function Nav() {

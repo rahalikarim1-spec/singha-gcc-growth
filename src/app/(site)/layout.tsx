@@ -4,6 +4,7 @@ import '../globals.css';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { FloatNav } from '@/components/FloatNav';
+import { FloatPartner } from '@/components/FloatPartner';
 
 export const metadata: Metadata = {
   title: { default: 'Unlocking the GCC Opportunity — Singha Estate', template: '%s — Singha Estate GCC Growth Initiative' },
@@ -20,6 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <FloatPartner />
         <FloatNav />
       </body>
     </html>

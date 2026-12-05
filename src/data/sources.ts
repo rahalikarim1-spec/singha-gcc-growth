@@ -20,6 +20,6 @@ export const captions = {
   keywordsWorldwide: 'Source: Google Keyword Planner, 1 December 2026 — worldwide search ranges, EUR.',
   keywordsGcc: 'Source: Google Keyword Planner, 1 December 2026 — selected five-location sample (Bahrain plus four further locations).',
   meta: 'Source: Meta Ads Library, 4 December 2026 — search “Singha Estate”, Thailand, active; result count only.',
-  google: 'Source: Google Ads Transparency Center — project-owner research, December 2026.',
+  google: 'Source: Google Ads Transparency Center — Project research — Wadhah Belhassen / Arabic Market Asia, December 2026.',
   tech: 'Source: Browser developer-tools inspection of loaded frontend resources on the residential website.',
 };

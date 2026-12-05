@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { profile } from '@/data/profile';
 
 export const Arrow = () => <span className="arr" aria-hidden="true" />;
 
@@ -22,6 +23,37 @@ export function SecHead({ idx, eyebrow, title, children, tone }: { idx?: string;
         <h2 className={`display ${tone === 'xl' ? 'h-xl' : 'h-lg'} mt-1`}>{title}</h2>
       </div>
       {children && <div>{children}</div>}
+    </div>
+  );
+}
+
+/** Marks the part of the work that is personally owned by the growth partner. */
+export function RoleTag({ children }: { children: ReactNode }) {
+  return <p className="roletag"><b>My role</b><span>{children}</span></p>;
+}
+
+/**
+ * Reusable media container. Renders approved photography when `src` is supplied;
+ * otherwise renders the original artwork passed as `art`. No empty placeholder is ever shown.
+ */
+export function Media({ src, alt, art, className = '' }: { src?: string; alt?: string; art: ReactNode; className?: string }) {
+  return (
+    <div className={`media ${className}`}>
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={alt ?? ''} loading="lazy" />
+      ) : art}
+    </div>
+  );
+}
+
+/** Standard professional positioning block. */
+export function Positioning({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+  return (
+    <div className={`posit ${tone}`}>
+      <b>{profile.name}</b>
+      <span>{profile.role}</span>
+      <ul>{profile.positioning.map((x) => <li key={x}>{x}</li>)}</ul>
     </div>
   );
 }

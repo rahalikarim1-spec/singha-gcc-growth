@@ -2,17 +2,20 @@ export const profile = {
   name: 'Wadhah Belhassen',
   role: 'International Digital Growth Partner',
   brand: 'Arabic Market Asia',
+  positioning: ['Based in Thailand', 'Native Arabic Communication', 'International Market Expertise'],
   sites: [
     { label: 'wadhah.digital', url: 'https://wadhah.digital/' },
     { label: 'arabicmarket.asia', url: 'https://arabicmarket.asia/' },
   ],
   facts: [
     { v: '15+', l: 'years of professional experience' },
-    { v: '$2M+', l: 'Google Ads spend managed' },
+    { v: '$2M+', l: 'in Google Ads expenditure managed across his career' },
     { v: '4', l: 'regional markets: Europe, GCC, North Africa, Asia' },
     { v: '3', l: 'working languages: Arabic, English, French' },
   ],
-  expertise: ['Google Ads', 'Meta Ads', 'SEO', 'GEO', 'Conversion Rate Optimisation', 'Funnel Strategy', 'GA4', 'Google Tag Manager', 'Google Search Console', 'Marketing automation', 'Digital analytics', 'International market research', 'Multilingual acquisition'],
+  expertise: ['Google Ads', 'Meta Ads', 'SEO', 'GEO', 'CRO', 'Market research', 'Digital acquisition', 'Multilingual content', 'Conversion architecture', 'GA4', 'Google Tag Manager', 'Marketing automation', 'Commercial performance measurement'],
+  languages: [{ l: 'Arabic', v: 'Native' }, { l: 'English', v: 'Professional' }, { l: 'French', v: 'Professional' }],
+  markets: ['GCC', 'Europe', 'North Africa', 'Asia'],
   nativeArabic: ['Arabic market understanding', 'Native Modern Standard Arabic copywriting', 'Culturally appropriate communication', 'Buyer-oriented messaging', 'Search-intent understanding', 'Investor education', 'Conversion-focused content'],
   scope: [
     { t: 'Strategy', items: ['Market research', 'Market opportunity assessment', 'GCC acquisition planning', 'Audience and intent segmentation', 'Competitive research', 'Creative strategy', 'Arabic content development'] },

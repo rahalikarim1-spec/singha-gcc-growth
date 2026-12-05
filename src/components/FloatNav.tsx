@@ -1,19 +1,21 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useHeroClear } from './useHeroClear';
 import { usePathname } from 'next/navigation';
 import { useView } from './investor/ViewContext';
 
 const pages: [string, string, string][] = [
   ['Overview', '/en', '01'], ['Market Intelligence', '/en/research', '02'], ['Growth Strategy', '/en/strategy', '03'],
-  ['Investor Experience', '/ar/investor-experience', '04'], ['Partnership', '/en/partnership', '05'], ['Next Step / Contact', '/en/partnership#discuss', '06'],
+  ['My Role & Deliverables', '/en/role', '04'], ['Investor Experience', '/ar/investor-experience', '05'], ['Partnership', '/en/partnership', '06'], ['Next Step / Contact', '/en/partnership#discuss', '07'],
 ];
 
 const jumps: Record<string, [string, string][]> = {
-  '/en': [['Strategic question', 'question'], ['Research snapshot', 'snapshot'], ['Proposed solution', 'solution'], ['Investor demonstration', 'demo'], ['Your partner', 'partner']],
+  '/en': [['Why the GCC', 'question'], ['Research snapshot', 'snapshot'], ['The Awareness Gap', 'awareness'], ['Proposed solution', 'solution'], ['My role', 'role'], ['Investor demonstration', 'demo'], ['Your partner', 'partner']],
   '/en/research': [['Context', 'context'], ['Digital Footprint', 'footprint'], ['Search Demand', 'demand'], ['Advertising', 'advertising'], ['Strategic Implications', 'implications']],
-  '/en/strategy': [['Segments', 'segments'], ['Demand Capture', 'capture'], ['Demand Creation', 'creation'], ['Conversion', 'journey'], ['Measurement', 'measurement'], ['90-Day Pilot', 'pilot']],
-  '/en/partnership': [['Native Arabic', 'native'], ['Service scope', 'scope'], ['Collaboration models', 'models'], ['Discovery meeting', 'discuss']],
+  '/en/strategy': [['Awareness Gap', 'awareness'], ['Two Engines', 'engines'], ['Segments', 'segments'], ['Demand Capture', 'capture'], ['Demand Creation', 'creation'], ['Conversion', 'journey'], ['Measurement', 'measurement'], ['90-Day Pilot', 'pilot']],
+  '/en/role': [['My Role', 'role'], ['Collaboration', 'collab'], ['Services', 'services'], ['Deliverables', 'deliverables'], ['Next step', 'next']],
+  '/en/partnership': [['Credentials', 'credentials'], ['Commercial framework', 'commercial'], ['Discovery', 'discovery'], ['Research evidence', 'evidence'], ['Business consultation', 'discuss'], ['Contact', 'contact']],
   investor: [['Hero', 'top'], ['Ownership', 'ownership'], ['Residency', 'residency'], ['Buying Process', 'process'], ['FAQ', 'faq'], ['Consultation', 'consult']],
 };
 
@@ -21,6 +23,7 @@ export function FloatNav() {
   const path = usePathname() || '/en';
   const { view, setView } = useView();
   const [open, setOpen] = useState(false);
+  const wait = useHeroClear();
   const box = useRef<HTMLDivElement>(null);
   const inv = path.startsWith('/ar/investor-experience');
   const main = path === '/ar/investor-experience';
@@ -30,15 +33,17 @@ export function FloatNav() {
 
   useEffect(() => {
     if (!open) return;
+    window.dispatchEvent(new CustomEvent('float-open', { detail: 'sections' }));
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     const onDoc = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
-    document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDoc);
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDoc); };
+    const onOther = (e: Event) => { if ((e as CustomEvent).detail !== 'sections') setOpen(false); };
+    document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDoc); window.addEventListener('float-open', onOther);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDoc); window.removeEventListener('float-open', onOther); };
   }, [open]);
   const close = () => setOpen(false);
 
   return (
-    <div className="fnav" ref={box}>
+    <div className={`fnav ${wait ? 'wait' : ''}`} ref={box}>
       {open && (
         <div className="fnav-panel" role="dialog" aria-label="Quick navigation">
           <h4>Proposal</h4>
@@ -64,9 +69,9 @@ export function FloatNav() {
           </div>
         </div>
       )}
-      <button className="fnav-btn" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
+      <button className="fnav-btn" aria-expanded={open} aria-haspopup="dialog" aria-label={open ? 'Close' : 'Sections'} onClick={() => setOpen(!open)}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{open ? <path d="M3 3l10 10M13 3L3 13" /> : <path d="M2 4h12M2 8h12M2 12h8" />}</svg>
-        {open ? 'Close' : 'Sections'}
+        <span className="lbl">{open ? 'Close' : 'Sections'}</span>
       </button>
     </div>
   );

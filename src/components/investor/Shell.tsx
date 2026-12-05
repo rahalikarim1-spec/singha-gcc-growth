@@ -53,7 +53,7 @@ export function Frame({ id, note, children, className = '' }: { id?: string; not
               {note.ar && <p className="note-ar" lang="ar" dir="rtl">{note.ar}</p>}
               <p className="note-tr">“{note.en}”</p>
               <dl>
-                <div><dt>Why this message</dt><dd>{note.why}</dd></div>
+                <div><dt>Commercial relevance</dt><dd>{note.why}</dd></div>
                 <div><dt>Buyer motivation</dt><dd>{note.motivation}</dd></div>
                 <div><dt>Funnel stage</dt><dd>{note.stage}</dd></div>
                 <div><dt>Conversion objective</dt><dd>{note.objective}</dd></div>
