@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Architecture, Facade, GulfMap } from '@/components/art';
 import { Reveal, CountUp } from '@/components/Reveal';
 import { Btn, TextLink, SecHead, Media, Positioning } from '@/components/ui';
@@ -27,8 +28,11 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="hero" aria-labelledby="hero-h">
-        <div className="art"><Architecture tone="blue" uid="hh" /></div>
+        <div className="art hero-img">
+          <Image src="/images/bangkok-executive-hero.webp" alt="" fill priority fetchPriority="high" quality={80} sizes="100vw" />
+        </div>
         <div className="grain" aria-hidden="true" />
+        <p className="hero-credit">Illustrative architectural visual.</p>
         <div className="wrap hero-in">
           <span className="eyebrow" style={{ color: '#93b4ff' }}>Strategic proposal · prepared for Singha Estate</span>
           <h1 id="hero-h" className="display h-hero">Unlocking the<br /><em>GCC</em> Opportunity.</h1>

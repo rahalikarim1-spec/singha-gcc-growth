@@ -1060,3 +1060,22 @@ body { font-size: 16px; line-height: 1.6; background: var(--porcelain); color: v
   .fnav .fnav-btn[aria-expanded='true'], .fnav .fnav-btn:focus-visible { opacity: 1; height: 44px; }
   .fnav-panel { bottom: 52px; }
 }
+
+/* ---- homepage hero image ---- */
+.hero .hero-img { background: var(--midnight); }
+.hero .hero-img img { object-fit: cover; object-position: 78% 50%; }
+.hero:has(.hero-img)::after { background: linear-gradient(90deg, rgba(8,19,36,.86) 0%, rgba(8,19,36,.7) 30%, rgba(8,19,36,.34) 54%, rgba(8,19,36,.04) 78%), linear-gradient(0deg, rgba(8,19,36,.5), transparent 32%), linear-gradient(180deg, rgba(8,19,36,.6), transparent 22%); }
+.hero-credit { position: absolute; right: clamp(14px, 2vw, 28px); bottom: 8px; z-index: 1; margin: 0; font-size: 10px; letter-spacing: .08em; color: rgba(255,255,255,.62); text-shadow: 0 1px 6px rgba(0,0,0,.6); pointer-events: none; }
+@media (max-width: 640px) {
+  .hero .hero-img img { object-position: 74% 50%; }
+  .hero:has(.hero-img)::after { background: linear-gradient(180deg, rgba(8,19,36,.42) 0%, rgba(8,19,36,.66) 45%, rgba(8,19,36,.8) 100%); }
+}
+
+/* ---- market intelligence hero image ---- */
+.phead .phead-img { opacity: 1; background: var(--midnight); }
+.phead .phead-img img { object-fit: cover; object-position: 70% 56%; }
+.phead:has(.phead-img)::after { background: linear-gradient(90deg, rgba(8,19,36,.82) 0%, rgba(8,19,36,.55) 38%, rgba(8,19,36,.12) 66%, rgba(8,19,36,0) 85%), linear-gradient(180deg, rgba(8,19,36,.45), transparent 30%); }
+@media (max-width: 640px) {
+  .phead .phead-img img { object-position: 80% 56%; }
+  .phead:has(.phead-img)::after { background: linear-gradient(90deg, rgba(8,19,36,.8) 0%, rgba(8,19,36,.6) 55%, rgba(8,19,36,.32) 100%), linear-gradient(180deg, rgba(8,19,36,.4), transparent 30%); }
+}

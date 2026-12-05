@@ -11,6 +11,7 @@ import { researchCredit, researchPlatforms } from '@/data/commercial';
 import { referenceProject } from '@/data/properties';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export const metadata = { title: 'Market Intelligence' };
 
@@ -49,8 +50,11 @@ export default function Research() {
   return (
     <>
       <header className="phead">
-        <div className="art"><Architecture tone="blue" uid="rh" /></div>
+        <div className="art phead-img">
+          <Image src="/images/market-intelligence-hero.webp" alt="" fill priority fetchPriority="high" sizes="100vw" />
+        </div>
         <div className="grain" aria-hidden="true" />
+        <p className="hero-credit">Conceptual visual — not research data.</p>
         <div className="wrap">
           <span className="eyebrow" style={{ color: '#93b4ff' }}>Research</span>
           <h1 className="display h-xl">Market <em>Intelligence</em></h1>
