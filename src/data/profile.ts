@@ -1,0 +1,41 @@
+export const profile = {
+  name: 'Wadhah Belhassen',
+  role: 'International Digital Growth Partner',
+  brand: 'Arabic Market Asia',
+  sites: [
+    { label: 'wadhah.digital', url: 'https://wadhah.digital/' },
+    { label: 'arabicmarket.asia', url: 'https://arabicmarket.asia/' },
+  ],
+  facts: [
+    { v: '15+', l: 'years of professional experience' },
+    { v: '$2M+', l: 'Google Ads spend managed' },
+    { v: '4', l: 'regional markets: Europe, GCC, North Africa, Asia' },
+    { v: '3', l: 'working languages: Arabic, English, French' },
+  ],
+  expertise: ['Google Ads', 'Meta Ads', 'SEO', 'GEO', 'Conversion Rate Optimisation', 'Funnel Strategy', 'GA4', 'Google Tag Manager', 'Google Search Console', 'Marketing automation', 'Digital analytics', 'International market research', 'Multilingual acquisition'],
+  nativeArabic: ['Arabic market understanding', 'Native Modern Standard Arabic copywriting', 'Culturally appropriate communication', 'Buyer-oriented messaging', 'Search-intent understanding', 'Investor education', 'Conversion-focused content'],
+  scope: [
+    { t: 'Strategy', items: ['Market research', 'Market opportunity assessment', 'GCC acquisition planning', 'Audience and intent segmentation', 'Competitive research', 'Creative strategy', 'Arabic content development'] },
+    { t: 'Digital infrastructure', items: ['Landing-page strategy', 'Multilingual content architecture', 'SEO', 'GEO', 'Conversion optimisation', 'Tracking architecture', 'CRM and automation coordination'] },
+    { t: 'Acquisition', items: ['Google Ads', 'Meta Ads', 'Campaign optimisation', 'Creative testing', 'Performance reporting'] },
+    { t: 'Commercial coordination', items: ['Lead qualification framework', 'Arabic-speaking prospect communication where authorised', 'Appointment coordination', 'Sales-team feedback', 'Commercial measurement'] },
+  ],
+  models: [
+    { k: 'A', t: 'Strategic Consulting and Acquisition Management', items: ['Initial strategy and setup', 'Ongoing management', 'Optimisation', 'Reporting', 'Agreed service fees'] },
+    { k: 'B', t: 'Project-Based Market Development', items: ['Research', 'Arabic acquisition infrastructure', 'Content development', 'Campaign preparation', 'Defined deliverables'] },
+    { k: 'C', t: 'Hybrid Growth Partnership', items: ['Strategy and management fees', 'Agreed performance measurement', 'Potential additional commercial incentives where appropriate and legally authorised'] },
+  ],
+  rateCardFactors: ['Selected scope', 'Property portfolio', 'Market coverage', 'Content requirements', 'Media budget', 'Commercial responsibilities', 'Reporting requirements'],
+  agenda: [
+    'Which residential projects are the highest priority?',
+    'Which international markets are currently relevant?',
+    'Is the company seeking strategic marketing support, investor referrals or a hybrid model?',
+    'What property inventory is suitable for foreign buyers?',
+    'What internal marketing and sales infrastructure is already available?',
+    'What are the company’s qualification criteria?',
+    'How should Arabic-speaking prospect communication be handled?',
+    'What is the appropriate pilot budget?',
+    'How should performance be measured?',
+    'What legal and contractual requirements apply?',
+  ],
+};
