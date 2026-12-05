@@ -141,20 +141,20 @@ export function Facade({ seed = 3, tone = 'warm', uid }: { seed?: number; tone?:
     cells.push(<rect key={`s${r}`} x="0" y={r * rh + rh - 18} width={W} height="18" fill={`url(#${id}sl)`} />);
   }
   const mull = Array.from({ length: cols + 1 }, (_, i) => i * cw);
-  const warm = tone === 'warm';
+  const warm = false && tone === 'warm';
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative architectural facade detail">
       <defs>
         <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={warm ? '#5d7a93' : '#4a6d8c'} /><stop offset="0.5" stopColor="#1b2b3c" /><stop offset="1" stopColor="#0c141d" />
         </linearGradient>
-        <linearGradient id={`${id}sl`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e5e0d8" /><stop offset="1" stopColor="#8d8a84" /></linearGradient>
+        <linearGradient id={`${id}sl`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eef2f7" /><stop offset="1" stopColor="#8a97a8" /></linearGradient>
         <linearGradient id={`${id}sun`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={warm ? '#f4d6a0' : '#cfe0ef'} stopOpacity="0.75" /><stop offset="0.55" stopColor={warm ? '#f4d6a0' : '#cfe0ef'} stopOpacity="0" /></linearGradient>
         <linearGradient id={`${id}v`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0a111a" stopOpacity="0.55" /><stop offset="0.35" stopColor="#0a111a" stopOpacity="0" /><stop offset="1" stopColor="#0a111a" stopOpacity="0.6" /></linearGradient>
       </defs>
-      <rect width={W} height={H} fill="#d8d3ca" />
+      <rect width={W} height={H} fill="#dde4ec" />
       {cells}
-      {mull.map((x, i) => <rect key={i} x={x - 4} y="0" width="8" height={H} fill="#e7e2d9" opacity="0.92" />)}
+      {mull.map((x, i) => <rect key={i} x={x - 4} y="0" width="8" height={H} fill="#eef2f7" opacity="0.95" />)}
       <polygon points={`0,0 ${W * 0.75},0 0,${H * 0.62}`} fill={`url(#${id}sun)`} />
       <rect width={W} height={H} fill={`url(#${id}v)`} />
     </svg>
@@ -201,17 +201,17 @@ export function GulfMap() {
   const lats = [30, 20, 10];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Abstract route diagram connecting the six GCC countries with Bangkok">
-      <defs><radialGradient id="mg" cx=".4" cy=".5" r=".8"><stop offset="0" stopColor="#1d3248" /><stop offset="1" stopColor="#0b131c" /></radialGradient></defs>
+      <defs><radialGradient id="mg" cx=".4" cy=".5" r=".8"><stop offset="0" stopColor="#12263f" /><stop offset="1" stopColor="#08111e" /></radialGradient></defs>
       <rect width={W} height={H} fill="url(#mg)" />
       <g fill="#5f7790" opacity=".38">{dots}</g>
-      <g stroke="#cdb78f" strokeOpacity=".16" strokeWidth="1">
+      <g stroke="#93b4ff" strokeOpacity=".16" strokeWidth="1">
         {lons.map((l) => { const [x] = P(l, 0); return <line key={l} x1={x} x2={x} y1="60" y2="660" />; })}
         {lats.map((l) => { const [, y] = P(30, l); return <line key={l} x1="50" x2="1550" y1={y} y2={y} />; })}
       </g>
       {GULF.map((g, i) => {
         const [x, y] = P(g.lon, g.lat);
         const mx = (x + bkk[0]) / 2, my = Math.min(y, bkk[1]) - 130 - i * 14;
-        return <path key={g.n} d={`M${x} ${y}Q${mx} ${my} ${bkk[0]} ${bkk[1]}`} fill="none" stroke="#cdb78f" strokeWidth="1.2" strokeOpacity=".75" strokeDasharray="5 9" className="mapflow" style={{ animationDelay: `${i * 0.35}s` }} />;
+        return <path key={g.n} d={`M${x} ${y}Q${mx} ${my} ${bkk[0]} ${bkk[1]}`} fill="none" stroke="#93b4ff" strokeWidth="1.2" strokeOpacity=".75" strokeDasharray="5 9" className="mapflow" style={{ animationDelay: `${i * 0.35}s` }} />;
       })}
       {GULF.map((g) => {
         const [x, y] = P(g.lon, g.lat);
@@ -219,13 +219,62 @@ export function GulfMap() {
         return (
           <g key={g.n}>
             {Math.abs(dy) > 30 && <line x1={x} y1={y} x2={x + dx} y2={y + dy - 8} stroke="#e9e6df" strokeOpacity=".4" />}
-            <circle cx={x} cy={y} r="14" fill="#cdb78f" opacity=".14" /><circle cx={x} cy={y} r="4.5" fill="#f7f5f0" />
+            <circle cx={x} cy={y} r="14" fill="#93b4ff" opacity=".14" /><circle cx={x} cy={y} r="4.5" fill="#f7f5f0" />
             <text x={x + dx} y={y + dy} fill="#e9e6df" fontSize="21" letterSpacing="3" textAnchor={anchor} fontFamily="var(--f-sans)">{g.n.toUpperCase()}</text>
           </g>
         );
       })}
-      <circle cx={bkk[0]} cy={bkk[1]} r="26" fill="#cdb78f" opacity=".18" /><circle cx={bkk[0]} cy={bkk[1]} r="8" fill="#cdb78f" />
-      <text x={bkk[0] + 26} y={bkk[1] + 10} fill="#fff" fontSize="46" fontFamily="var(--f-display)" fontStyle="italic" fontWeight="300">Bangkok</text>
+      <circle cx={bkk[0]} cy={bkk[1]} r="26" fill="#93b4ff" opacity=".18" /><circle cx={bkk[0]} cy={bkk[1]} r="8" fill="#93b4ff" />
+      <text x={bkk[0] + 26} y={bkk[1] + 10} fill="#fff" fontSize="46" fontFamily="var(--f-display)" fontWeight="650">Bangkok</text>
+    </svg>
+  );
+}
+
+/** Abstract architectural hero: isometric prisms, fine grid and route lines. No skyline illustration. */
+export function Architecture({ tone = 'blue', uid = 'ar', align = 'right' }: { tone?: 'blue' | 'dusk'; uid?: string; align?: 'right' | 'left' }) {
+  const t = tone === 'blue'
+    ? { bg: ['#07111f', '#0b1f3a', '#123a6b'], face: ['#35639f', '#142c50'], side: ['#1b3a68', '#0a1830'], top: '#6f9be0', edge: '#93b4ff', glow: '#2563eb', route: '#93b4ff' }
+    : { bg: ['#0a121e', '#16263c', '#4a5568'], face: ['#34506f', '#101c2d'], side: ['#1d3149', '#0a121c'], top: '#c9a574', edge: '#e8c08a', glow: '#d9a05c', route: '#e8c08a' };
+  const W = 1600, H = 900, base = 800, d = 52;
+  const towers = [
+    { x: 620, w: 92, h: 300, o: 0.45 }, { x: 790, w: 112, h: 500, o: 0.6 }, { x: 980, w: 150, h: 690, o: 1 },
+    { x: 1190, w: 118, h: 440, o: 0.75 }, { x: 1350, w: 140, h: 590, o: 0.9 }, { x: 1530, w: 96, h: 350, o: 0.55 },
+  ];
+  const flip = align === 'left';
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={`${flip ? 'xMinYMax' : 'xMaxYMax'} slice`} role="img" aria-label="Abstract architectural composition">
+      <defs>
+        <linearGradient id={`${uid}bg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.bg[0]} /><stop offset=".6" stopColor={t.bg[1]} /><stop offset="1" stopColor={t.bg[2]} /></linearGradient>
+        <radialGradient id={`${uid}gl`} cx={flip ? 0.25 : 0.72} cy="0.62" r="0.5"><stop offset="0" stopColor={t.glow} stopOpacity=".5" /><stop offset="1" stopColor={t.glow} stopOpacity="0" /></radialGradient>
+        <linearGradient id={`${uid}f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.face[0]} /><stop offset="1" stopColor={t.face[1]} /></linearGradient>
+        <linearGradient id={`${uid}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.side[0]} /><stop offset="1" stopColor={t.side[1]} /></linearGradient>
+        <pattern id={`${uid}fl`} width="20" height="18" patternUnits="userSpaceOnUse"><rect width="20" height="1" y="17" fill="#fff" opacity=".14" /><rect width="1" height="18" fill="#fff" opacity=".07" /></pattern>
+        <pattern id={`${uid}gr`} width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#fff" strokeOpacity=".05" /></pattern>
+        <linearGradient id={`${uid}re`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t.edge} stopOpacity=".18" /><stop offset="1" stopColor={t.edge} stopOpacity="0" /></linearGradient>
+      </defs>
+      <rect width={W} height={H} fill={`url(#${uid}bg)`} />
+      <rect width={W} height={H} fill={`url(#${uid}gr)`} />
+      <rect width={W} height={H} fill={`url(#${uid}gl)`} />
+      <g transform={flip ? `translate(${W} 0) scale(-1 1)` : undefined}>
+        {towers.map((b, i) => {
+          const top = base - b.h;
+          return (
+            <g key={i} opacity={b.o}>
+              <polygon points={`${b.x + b.w},${top} ${b.x + b.w + d},${top - d * 0.5} ${b.x + b.w + d},${base - d * 0.5} ${b.x + b.w},${base}`} fill={`url(#${uid}s)`} />
+              <polygon points={`${b.x},${top} ${b.x + b.w},${top} ${b.x + b.w + d},${top - d * 0.5} ${b.x + d},${top - d * 0.5}`} fill={t.top} opacity=".55" />
+              <rect x={b.x} y={top} width={b.w} height={b.h} fill={`url(#${uid}f)`} />
+              <rect x={b.x} y={top} width={b.w} height={b.h} fill={`url(#${uid}fl)`} />
+              <rect x={b.x} y={top} width="2" height={b.h} fill={t.edge} opacity=".55" />
+              <rect x={b.x} y={base} width={b.w} height="80" fill={`url(#${uid}re)`} />
+            </g>
+          );
+        })}
+        <path d="M520 700C760 540 1020 470 1500 250" fill="none" stroke={t.route} strokeOpacity=".4" strokeWidth="1.2" strokeDasharray="4 8" />
+        <path d="M560 760C860 640 1160 560 1580 410" fill="none" stroke={t.route} strokeOpacity=".25" strokeWidth="1" strokeDasharray="4 8" />
+        {[[1500, 250], [1130, 407], [770, 585]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="9" fill={t.route} opacity=".2" /><circle cx={x} cy={y} r="3.5" fill="#fff" /></g>)}
+      </g>
+      <rect y={base} width={W} height={H - base} fill="#050b14" opacity=".55" />
+      <rect y={base} width={W} height="1" fill={t.edge} opacity=".35" />
     </svg>
   );
 }

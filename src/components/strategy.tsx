@@ -17,8 +17,8 @@ export function PillarDiagram() {
       </div>
       <svg className="pillar-svg" viewBox="0 0 1200 60" aria-hidden="true" style={{ marginTop: 18 }}>
         <line x1="0" y1="30" x2="1200" y2="30" stroke="rgba(255,255,255,.16)" />
-        <line x1="0" y1="30" x2={100 + i * 200} y2="30" stroke="#cdb78f" strokeWidth="2" style={{ transition: 'all .7s cubic-bezier(.22,.7,.18,1)' }} />
-        {pillars.map((_, n) => <rect key={n} x={100 + n * 200 - 6} y="24" width="12" height="12" transform={`rotate(45 ${100 + n * 200} 30)`} fill={n <= i ? '#cdb78f' : '#101923'} stroke={n <= i ? '#cdb78f' : 'rgba(255,255,255,.4)'} />)}
+        <line x1="0" y1="30" x2={100 + i * 200} y2="30" stroke="#93b4ff" strokeWidth="2" style={{ transition: 'all .7s cubic-bezier(.22,.7,.18,1)' }} />
+        {pillars.map((_, n) => <rect key={n} x={100 + n * 200 - 6} y="24" width="12" height="12" transform={`rotate(45 ${100 + n * 200} 30)`} fill={n <= i ? '#93b4ff' : '#0b1a2f'} stroke={n <= i ? '#93b4ff' : 'rgba(255,255,255,.4)'} />)}
       </svg>
       <div className="pillar-detail" id="pillar-panel" role="tabpanel">
         <div><span className="eyebrow">Pillar {p.n}</span><h3 className="display h-md mt-1" style={{ color: '#fff' }}>{p.t}</h3><p className="lede mt-1">{p.d}</p></div>
@@ -99,7 +99,7 @@ export function Simulator() {
           <div><small>Monthly media budget</small><b>{thb(s.budget)}</b></div>
         </div>
         <div className="gross"><span className="num">{compact(gross)}</span><small>Illustrative gross transaction value per month (expected transactions × average transaction value). Not net profit; no commission is assumed. Media budget is separate from professional fees.</small></div>
-        <details style={{ marginTop: 18 }}><summary style={{ cursor: 'pointer', fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', color: '#cdb78f' }}>Formulas</summary>
+        <details style={{ marginTop: 18 }}><summary style={{ cursor: 'pointer', fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', color: '#93b4ff' }}>Formulas</summary>
           <p className="note">Clicks = budget ÷ CPC · Leads = clicks × conversion rate · Qualified = leads × qualified rate · Appointments = qualified × appointment rate · Transactions = appointments × closing rate · Cost per X = budget ÷ X. Zero values return “—” rather than an error.</p></details>
       </div>
     </div>

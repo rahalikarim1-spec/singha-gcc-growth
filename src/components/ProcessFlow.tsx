@@ -27,10 +27,10 @@ export function ProcessFlow() {
       <div className="flow-stage" role="tabpanel" id="flow-panel" aria-labelledby={`tab-${i}`}>
         <svg className="flow-svg" viewBox="0 0 740 70" role="img" aria-label={`Stage ${i + 1} of 6: ${s.t}`}>
           <line x1="40" y1="35" x2="700" y2="35" stroke="rgba(255,255,255,.18)" />
-          <line x1="40" y1="35" x2={x(i)} y2="35" stroke="#cdb78f" strokeWidth="1.5" style={{ transition: 'all .6s cubic-bezier(.22,.7,.18,1)' }} />
+          <line x1="40" y1="35" x2={x(i)} y2="35" stroke="#93b4ff" strokeWidth="1.5" style={{ transition: 'all .6s cubic-bezier(.22,.7,.18,1)' }} />
           {stages.map((_, n) => (
             <g key={n} style={{ cursor: 'pointer' }} onClick={() => setI(n)}>
-              <rect x={x(n) - 7} y="28" width="14" height="14" transform={`rotate(45 ${x(n)} 35)`} fill={n <= i ? '#cdb78f' : '#101923'} stroke={n <= i ? '#cdb78f' : 'rgba(255,255,255,.35)'} style={{ transition: 'fill .4s' }} />
+              <rect x={x(n) - 7} y="28" width="14" height="14" transform={`rotate(45 ${x(n)} 35)`} fill={n <= i ? '#93b4ff' : '#0b1a2f'} stroke={n <= i ? '#93b4ff' : 'rgba(255,255,255,.35)'} style={{ transition: 'fill .4s' }} />
               <text x={x(n)} y="68" textAnchor="middle" fill={n === i ? '#fff' : '#7f8993'} fontSize="11" letterSpacing="2" fontFamily="var(--f-sans)">0{n + 1}</text>
             </g>
           ))}

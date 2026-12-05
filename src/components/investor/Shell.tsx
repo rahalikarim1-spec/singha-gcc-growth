@@ -1,10 +1,11 @@
 'use client';
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { FloatNav } from '../FloatNav';
+import { ViewCtx, useView, type View } from './ViewContext';
+export { useView };
+export type { View };
 
-export type View = 'investor' | 'management';
-const Ctx = createContext<{ view: View; setView: (v: View) => void }>({ view: 'investor', setView: () => {} });
-export const useView = () => useContext(Ctx);
 
 export type Note = { ar?: string; en: string; why: string; motivation: string; stage: string; objective: string; source: string; related: string };
 
@@ -19,7 +20,7 @@ export function Shell({ initial, children, path }: { initial: View; children: Re
   }, []);
   useEffect(() => { document.documentElement.dataset.view = view; }, [view]);
   return (
-    <Ctx.Provider value={{ view, setView }}>
+    <ViewCtx.Provider value={{ view, setView }}>
       <div className="strip" role="region" aria-label="Proposal demonstration controls" dir="ltr">
         <div className="strip-in">
           <Link href="/en" className="strip-back">← Back to proposal</Link>
@@ -31,7 +32,8 @@ export function Shell({ initial, children, path }: { initial: View; children: Re
         </div>
       </div>
       <div className="a-site" data-path={path}>{children}</div>
-    </Ctx.Provider>
+      <FloatNav />
+    </ViewCtx.Provider>
   );
 }
 
@@ -43,11 +45,11 @@ export function Frame({ id, note, children, className = '' }: { id?: string; not
     <section id={id} className={`frame-grid ${m ? 'is-mgmt' : ''}`}>
       <div className={`frame-ar ${className}`}>{children}</div>
       {m && (
-        <aside className="note" aria-label="Management annotation">
+        <aside className="note" aria-label="Strategic annotation">
           <details className="note-d" open>
             <summary>English explanation</summary>
             <div className="note-in">
-              <span className="note-k">Management annotation</span>
+              <span className="note-k">Strategic annotation</span>
               {note.ar && <p className="note-ar" lang="ar" dir="rtl">{note.ar}</p>}
               <p className="note-tr">“{note.en}”</p>
               <dl>

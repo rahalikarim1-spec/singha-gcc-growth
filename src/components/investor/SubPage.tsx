@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Shell, Frame, En, type View } from './Shell';
 import { SiteNav, SiteFooter } from './Chrome';
-import { Skyline } from '@/components/art';
+import { Architecture } from '@/components/art';
 import type { ReactNode } from 'react';
 
 export type Block = { h: string; p?: string[]; list?: string[]; en: string };
@@ -16,7 +16,7 @@ export function SubPage({ view, path, title, lead, leadEn, blocks, steps, source
       <SiteNav />
       <Frame note={{ en: leadEn, ar: title, why: 'Supporting education route linked from the main investor page; answers one buyer question in depth so the conversion path stays short.', motivation: 'Clarity before commitment.', stage: 'Education.', objective: 'Return the visitor to a private consultation once informed.', source: 'Organic search, ownership and residency searches, Meta education creative.', related: 'Educational only; not legal, investment or immigration advice.' }}>
         <div className="sub-hero">
-          <div className="a-art dim"><Skyline seed={seed} mood="night" towerX={0.2} uid={`s${seed}`} /></div>
+          <div className="a-art dim"><Architecture tone="dusk" uid={`s${seed}`} align="left" /></div>
           <div className="a-in" style={{ maxWidth: 1000 }}>
             <Link className="crumb" href={`/ar/investor-experience${q}`}>→ العودة إلى الصفحة الرئيسية</Link>
             <h1>{title}</h1>

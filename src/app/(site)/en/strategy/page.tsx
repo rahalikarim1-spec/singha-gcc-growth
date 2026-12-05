@@ -1,4 +1,4 @@
-import { Skyline, GulfMap } from '@/components/art';
+import { Architecture, GulfMap } from '@/components/art';
 import { Reveal } from '@/components/Reveal';
 import { Btn, TextLink } from '@/components/ui';
 import { PillarDiagram, JourneyLine, Simulator } from '@/components/strategy';
@@ -10,10 +10,10 @@ export default function Strategy() {
   return (
     <>
       <header className="phead">
-        <div className="art"><Skyline seed={52} mood="night" towerX={0.86} uid="sh" /></div>
+        <div className="art"><Architecture tone="blue" uid="sh" /></div>
         <div className="grain" aria-hidden="true" />
         <div className="wrap">
-          <span className="eyebrow" style={{ color: '#cdb78f' }}>Growth Strategy</span>
+          <span className="eyebrow" style={{ color: '#93b4ff' }}>Growth Strategy</span>
           <h1 className="display h-xl" style={{ maxWidth: '18ch' }}>A complete path from discovery to <em>qualified investor engagement.</em></h1>
           <p className="lede">A coordinated acquisition system designed to connect market intelligence, native Arabic communication and measurable commercial opportunities.</p>
         </div>
@@ -90,7 +90,7 @@ export default function Strategy() {
           <JourneyLine />
           <div className="truths"><div>A conversion is not automatically a sale.</div><div>A form submission is not automatically a qualified lead.</div><div>A qualified lead is not automatically a completed transaction.</div></div>
           <div className="split mt-4" style={{ alignItems: 'start' }}>
-            <div><span className="h-label" style={{ color: '#cdb78f' }}>Proposed qualification fields</span><ul className="chips" style={{ flexDirection: 'column' }}>{S.qualificationFields.map((f) => <li key={f}>{f}</li>)}</ul></div>
+            <div><span className="h-label" style={{ color: '#93b4ff' }}>Proposed qualification fields</span><ul className="chips" style={{ flexDirection: 'column' }}>{S.qualificationFields.map((f) => <li key={f}>{f}</li>)}</ul></div>
             <div><p className="lede">No passports, bank statements or identity documents are requested, and the demonstration form transmits nothing.</p><div className="mt-2"><Btn href="/ar/investor-experience?view=management" variant="light">View the investor demo</Btn></div></div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Skyline, Facade, GulfMap } from '@/components/art';
+import { Architecture, Facade, GulfMap } from '@/components/art';
 import { Reveal, CountUp } from '@/components/Reveal';
 import { Btn, TextLink, SecHead } from '@/components/ui';
 import { ProcessFlow } from '@/components/ProcessFlow';
@@ -16,10 +16,10 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="hero" aria-labelledby="hero-h">
-        <div className="art"><Skyline seed={11} mood="dusk" towerX={0.84} /></div>
+        <div className="art"><Architecture tone="blue" uid="hh" /></div>
         <div className="grain" aria-hidden="true" />
         <div className="wrap hero-in">
-          <span className="eyebrow" style={{ color: '#cdb78f' }}>A strategic proposal prepared for Singha Estate</span>
+          <span className="eyebrow" style={{ color: '#93b4ff' }}>Strategic proposal · prepared for Singha Estate</span>
           <h1 id="hero-h" className="display h-hero">Unlocking the<br /><em>GCC</em> Opportunity.</h1>
           <p className="lede">Connecting Singha Estate’s premium real estate portfolio with Arabic-speaking audiences through market intelligence, native communication and performance-driven customer acquisition.</p>
           <div className="btn-row mt-3">
@@ -54,7 +54,7 @@ export default function Home() {
       </section>
 
       {/* RESEARCH SNAPSHOT */}
-      <section className="sect bg-white">
+      <section className="sect bg-white" id="snapshot">
         <div className="wrap">
           <SecHead idx="03" eyebrow="Research snapshot" title={<>Selected signals from the <em>market research.</em></>}>
             <p className="lede">Figures are third-party estimates and public-library observations, shown as context for the proposal rather than as Singha Estate performance results.</p>
@@ -124,7 +124,7 @@ export default function Home() {
       </section>
 
       {/* INVESTOR DEMO */}
-      <section className="sect bg-stone">
+      <section className="sect bg-stone" id="demo">
         <div className="wrap">
           <SecHead idx="07" eyebrow="Investor demonstration" title={<>The strategy, <em>experienced</em> as a buyer would.</>}>
             <p className="lede">Experience how a potential Arabic-speaking buyer could discover a Singha Estate property, understand ownership considerations and request a private consultation.</p>
@@ -133,7 +133,7 @@ export default function Home() {
             <div className="device" style={{ maxWidth: 1060, margin: '0 auto' }}>
               <div className="bar"><i /><i /><i /><span>investor-experience · illustrative Arabic landing page</span></div>
               <div className="screen">
-                <div className="art"><Skyline seed={21} mood="dusk" towerX={0.3} uid="dev" /></div>
+                <div className="art"><Architecture tone="dusk" uid="dev" align="left" /></div>
                 <div className="copy">
                   <small>بانكوك، تايلاند</small>
                   <b>امتلك عنوانك في قلب بانكوك</b>
@@ -150,7 +150,7 @@ export default function Home() {
       </section>
 
       {/* PARTNER */}
-      <section className="sect bg-porcelain">
+      <section className="sect bg-porcelain" id="partner">
         <div className="wrap split">
           <div>
             <Reveal><span className="eyebrow">Your strategic partner</span></Reveal>
@@ -173,10 +173,10 @@ export default function Home() {
 
       {/* FINAL CTA */}
       <section className="cta">
-        <div className="art"><Skyline seed={33} mood="night" towerX={0.9} uid="cta" /></div>
+        <div className="art"><Architecture tone="blue" uid="cta" /></div>
         <div className="grain" aria-hidden="true" />
         <div className="wrap">
-          <Reveal><span className="eyebrow" style={{ color: '#cdb78f' }}>Next step</span></Reveal>
+          <Reveal><span className="eyebrow" style={{ color: '#93b4ff' }}>Next step</span></Reveal>
           <Reveal delay={1}><h2 className="display h-xl">Let’s explore what this opportunity could <em>become.</em></h2></Reveal>
           <Reveal delay={2}><p className="lede">A structured discussion to align market priorities, suitable properties, commercial objectives and the most appropriate collaboration model.</p></Reveal>
           <Reveal delay={3}><Btn href="/en/partnership#discuss" variant="light">Discuss the GCC Initiative</Btn></Reveal>

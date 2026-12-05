@@ -1,4 +1,4 @@
-import { Skyline, Facade } from '@/components/art';
+import { Architecture, Facade } from '@/components/art';
 import { Shell, Frame } from '@/components/investor/Shell';
 import { SiteNav, SiteFooter } from '@/components/investor/Chrome';
 import { Faq, OwnershipViz, ConsultForm } from '@/components/investor/interactive';
@@ -18,7 +18,7 @@ export default async function InvestorPage({ searchParams }: { searchParams: Pro
 
       <Frame id="top" note={notes.hero} className="hero-ar">
         <div className="a-hero">
-          <div className="a-art"><Skyline seed={11} mood="dusk" towerX={0.26} uid="ah" /></div>
+          <div className="a-art"><Architecture tone="dusk" uid="ah" align="left" /></div>
           <div className="a-grain" />
           <div className="a-in">
             <span className="a-eyebrow">بانكوك، تايلاند</span>
@@ -55,7 +55,7 @@ export default async function InvestorPage({ searchParams }: { searchParams: Pro
 
       <Frame id="bangkok" note={notes.bangkok}>
         <div className="a-sec dark cine">
-          <div className="a-art dim"><Skyline seed={33} mood="night" towerX={0.7} uid="ab" /></div>
+          <div className="a-art dim"><Architecture tone="dusk" uid="ab" align="left" /></div>
           <div className="a-in">
             <span className="a-eyebrow">لماذا بانكوك</span>
             <h2 className="big">بانكوك... حيث يلتقي أسلوب الحياة العصري بفرص جديدة</h2>
@@ -136,7 +136,7 @@ export default async function InvestorPage({ searchParams }: { searchParams: Pro
 
       <Frame id="consult" note={notes.consult}>
         <div className="a-sec dark consult">
-          <div className="a-art dim"><Skyline seed={21} mood="dusk" towerX={0.8} uid="ac" /></div>
+          <div className="a-art dim"><Architecture tone="dusk" uid="ac" /></div>
           <div className="a-in a-two">
             <div>
               <span className="a-eyebrow">استشارة خاصة</span>

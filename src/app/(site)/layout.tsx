@@ -3,13 +3,14 @@ import { display, sans, arabic } from '@/lib/fonts';
 import '../globals.css';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
+import { FloatNav } from '@/components/FloatNav';
 
 export const metadata: Metadata = {
   title: { default: 'Unlocking the GCC Opportunity — Singha Estate', template: '%s — Singha Estate GCC Growth Initiative' },
   description: 'A strategic market expansion proposal prepared for Singha Estate. Private proposal — not an official Singha Estate website.',
   robots: { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true },
 };
-export const viewport: Viewport = { themeColor: '#101923' };
+export const viewport: Viewport = { themeColor: '#0b1a2f' };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <FloatNav />
       </body>
     </html>
   );

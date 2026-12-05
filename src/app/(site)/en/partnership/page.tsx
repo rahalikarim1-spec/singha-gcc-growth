@@ -1,4 +1,4 @@
-import { Skyline } from '@/components/art';
+import { Architecture } from '@/components/art';
 import { Reveal } from '@/components/Reveal';
 import { Btn, TextLink } from '@/components/ui';
 import { profile } from '@/data/profile';
@@ -9,10 +9,10 @@ export default function Partnership() {
   return (
     <>
       <header className="phead">
-        <div className="art"><Skyline seed={72} mood="dawn" towerX={0.85} uid="ph" /></div>
+        <div className="art"><Architecture tone="blue" uid="ph" /></div>
         <div className="grain" aria-hidden="true" />
         <div className="wrap">
-          <span className="eyebrow" style={{ color: '#cdb78f' }}>Partnership</span>
+          <span className="eyebrow" style={{ color: '#93b4ff' }}>Partnership</span>
           <h1 className="display h-xl" style={{ maxWidth: '18ch' }}>One specialised growth partner. <em>A coordinated international acquisition approach.</em></h1>
         </div>
       </header>
@@ -35,7 +35,7 @@ export default function Partnership() {
         </div>
       </section>
 
-      <section className="sect bg-stone">
+      <section className="sect bg-stone" id="native">
         <div className="wrap">
           <div className="shead"><div><span className="eyebrow">Native Arabic communication</span><h2 className="display h-xl mt-1">Beyond <em>translation.</em></h2></div>
             <p className="lede">The goal is to speak naturally and professionally to Arabic-speaking prospects. {profile.name} contributes personally to Arabic content development; automated translation is not the value proposition. Additional editorial review can be added if separately confirmed.</p></div>
@@ -43,7 +43,7 @@ export default function Partnership() {
         </div>
       </section>
 
-      <section className="sect bg-midnight on-dark">
+      <section className="sect bg-midnight on-dark" id="scope">
         <div className="wrap">
           <div className="shead"><div><span className="eyebrow">Proposed service scope</span><h2 className="display h-lg mt-1">An end-to-end <em>growth service.</em></h2></div>
             <p className="lede">Direct prospect communication, negotiation and sales-related activities remain subject to contractual agreement, Singha Estate approval, applicable Thai law, appropriate work authorisation and any relevant professional or regulatory requirements. No authority to act as a property broker or sales representative is claimed.</p></div>
@@ -51,7 +51,7 @@ export default function Partnership() {
         </div>
       </section>
 
-      <section className="sect bg-porcelain">
+      <section className="sect bg-porcelain" id="models">
         <div className="wrap">
           <div className="shead"><div><span className="eyebrow">Commercial collaboration options</span><h2 className="display h-lg mt-1">Three possible <em>models.</em></h2></div>
             <p className="lede">The commercial relationship is not yet defined, and no fees, commission rates or sales are promised. The advertising media budget is always separate from professional service fees.</p></div>

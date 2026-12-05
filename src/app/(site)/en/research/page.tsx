@@ -1,7 +1,7 @@
-import { Skyline, Arch } from '@/components/art';
+import { Architecture, Arch } from '@/components/art';
 import { Reveal, CountUp } from '@/components/Reveal';
 import { Btn, TextLink } from '@/components/ui';
-import { ChapterNav, KeywordExplorer, Bars } from '@/components/research';
+import { ChapterNav, KeywordExplorer } from '@/components/research';
 import { company, portfolio } from '@/data/company';
 import { ahrefs } from '@/data/ahrefs';
 import { keywordRecords, arabicThemes } from '@/data/keywords';
@@ -43,14 +43,21 @@ export default function Research() {
   return (
     <>
       <header className="phead">
-        <div className="art"><Skyline seed={41} mood="dawn" towerX={0.88} uid="rh" /></div>
+        <div className="art"><Architecture tone="blue" uid="rh" /></div>
         <div className="grain" aria-hidden="true" />
         <div className="wrap">
-          <span className="eyebrow" style={{ color: '#cdb78f' }}>Research</span>
+          <span className="eyebrow" style={{ color: '#93b4ff' }}>Research</span>
           <h1 className="display h-xl">Market <em>Intelligence</em></h1>
           <p className="lede">Understanding the existing digital landscape, international demand and potential acquisition opportunities.</p>
         </div>
       </header>
+      <div className="kpibar"><div className="wrap"><div className="row">
+        <div className="it"><span className="v">{ahrefs.domainRating}</span><span className="l">Ahrefs Domain Rating</span><span className="src">Ahrefs · Oct 2026 · root domain</span></div>
+        <div className="it"><span className="v">≈2.9K</span><span className="l">Linking websites</span><span className="src">Ahrefs · Oct 2026</span></div>
+        <div className="it"><span className="v">{metaIntel.results}</span><span className="l">Active Meta ad results</span><span className="src">Meta Ads Library · 4 Dec 2026</span></div>
+        <div className="it"><span className="v">{googleIntel.creatives}</span><span className="l">Reported Google ad creatives</span><span className="src">Ads Transparency · Dec 2026</span></div>
+        <div className="it"><span className="v">1K–10K</span><span className="l">“Buy property in Thailand”</span><span className="src">Keyword Planner · worldwide / month</span></div>
+      </div></div></div>
       <ChapterNav />
 
       {/* 01 */}
@@ -68,7 +75,7 @@ export default function Research() {
           <ul className="seo-rows" style={{ borderTop: 0 }}>
             {portfolio.map((p, i) => (
               <li key={i} style={{ gridTemplateColumns: '40px 1fr auto' }}>
-                <i>{String(i + 1).padStart(2, '0')}</i><b style={{ fontSize: 22 }}>{p.name}{p.place && <span style={{ fontWeight: 300, fontStyle: 'italic' }}> {p.place}</span>}</b>
+                <i>{String(i + 1).padStart(2, '0')}</i><b style={{ fontSize: 22 }}>{p.name}{p.place && <span style={{ fontWeight: 400, color: 'var(--muted)' }}> {p.place}</span>}</b>
                 <span className="caption" style={{ margin: 0 }}>{p.reference ? 'Demo reference' : ''}</span>
               </li>))}
           </ul>
@@ -79,32 +86,19 @@ export default function Research() {
 
       {/* 02 */}
       <Chapter n="02" id="footprint" title={<>An established <em>digital footprint.</em></>} lede="Domain-level estimates for singhaestate.co.th. They describe the whole domain, not the residential subdomain, and not Arabic-speaking audiences.">
-        <div className="ah-grid">
-          <div>
-            <div className="dr">
-              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#e5e0d8" strokeWidth="2" /><circle cx="100" cy="100" r="92" fill="none" stroke="#a88d63" strokeWidth="2.5" strokeDasharray={`${(ahrefs.domainRating / 100) * 578} 578`} transform="rotate(-90 100 100)" /></svg>
-              <div className="v"><span className="num"><CountUp to={ahrefs.domainRating} /></span><small>Domain Rating</small></div>
-            </div>
-          </div>
-          <div>
-            <div className="duo">
-              <div><span className="h-label">Backlinks</span><Bars rows={[{ label: 'Total backlinks', value: '≈16,000', w: 1 }, { label: 'Dofollow', value: '≈81%', w: 0.81, bronze: true }]} /></div>
-              <div><span className="h-label">Linking websites</span><Bars rows={[{ label: 'Linking websites', value: '≈2,900', w: 0.18 }, { label: 'Dofollow', value: '≈69%', w: 0.69, bronze: true }]} /></div>
-            </div>
-            <p className="caption mt-1">Bars within each pair show composition (dofollow share); the two pairs use independent scales.</p>
-            <div className="metrics3">
-              {[['Estimated monthly visits', ahrefs.monthlyVisits], ['Estimated unique visitors', ahrefs.uniqueVisitors], ['Estimated pageviews', ahrefs.pageviews]].map(([l, m]) => {
-                const mm = m as { value: number; change: number };
-                return <div key={l as string}><span className="num"><CountUp to={mm.value} /></span><small>{l as string}</small><span className={`delta ${mm.change >= 0 ? 'up' : 'down'}`}>{mm.change >= 0 ? '▲ +' : '▼ −'}{Math.abs(mm.change).toLocaleString('en-US')} <span style={{ fontWeight: 400, color: 'var(--muted)' }}>vs Sep 2026</span></span></div>;
-              })}
-            </div>
-            <div className="duo mt-3">
-              <div><span className="h-label">Observed leading channels</span><ol className="ranked">{ahrefs.channels.map((c) => <li key={c}>{c}</li>)}</ol></div>
-              <div><span className="h-label">Observed leading countries</span><ol className="ranked">{ahrefs.countries.map((c) => <li key={c}>{c}</li>)}</ol></div>
-            </div>
-            <p className="caption mt-1">Ranked as observed; percentage shares were not captured, so none are shown.</p>
-          </div>
+        <div className="kpis">
+          <div className="kpi"><span className="k">Domain Rating</span><span className="v">{ahrefs.domainRating}<span style={{ fontSize: '.5em', color: 'var(--muted)', fontWeight: 500 }}> / 100</span></span><div className="meter"><i style={{ width: `${ahrefs.domainRating}%` }} /></div><p className="s">Backlink authority of the root domain.</p></div>
+          <div className="kpi"><span className="k">Backlinks</span><span className="v">≈16,000</span><div className="meter"><i style={{ width: '81%' }} /></div><p className="s">≈81% dofollow</p></div>
+          <div className="kpi"><span className="k">Linking websites</span><span className="v">≈2,900</span><div className="meter"><i style={{ width: '69%' }} /></div><p className="s">≈69% dofollow</p></div>
+          <div className="kpi"><span className="k">Est. monthly visits</span><span className="v">{ahrefs.monthlyVisits.value.toLocaleString('en-US')}</span><span className="d up">▲ +{ahrefs.monthlyVisits.change.toLocaleString('en-US')} vs Sep 2026</span></div>
+          <div className="kpi"><span className="k">Est. unique visitors</span><span className="v">{ahrefs.uniqueVisitors.value.toLocaleString('en-US')}</span><span className="d down">▼ −{Math.abs(ahrefs.uniqueVisitors.change).toLocaleString('en-US')} vs Sep 2026</span></div>
+          <div className="kpi"><span className="k">Est. pageviews</span><span className="v">{ahrefs.pageviews.value.toLocaleString('en-US')}</span><span className="d up">▲ +{ahrefs.pageviews.change.toLocaleString('en-US')} vs Sep 2026</span></div>
         </div>
+        <div className="ah-bottom">
+          <div className="box"><span className="h-label">Observed leading channels</span><ol className="ranked">{ahrefs.channels.map((c) => <li key={c}>{c}</li>)}</ol></div>
+          <div className="box"><span className="h-label">Observed leading countries</span><ol className="ranked">{ahrefs.countries.map((c) => <li key={c}>{c}</li>)}</ol></div>
+        </div>
+        <p className="caption mt-1">Ranked as observed; percentage shares were not captured, so none are shown. Bars show composition (dofollow share) where applicable.</p>
         <p className="caption mt-3">{captions.ahrefs}</p>
         <Wqa a="Domain Rating 43 with a broad backlink base, and paid and organic channels among the leaders." b="Domain-level metrics do not establish residential acquisition performance or GCC reach." c="A dedicated initiative with its own measurement framework, independent of domain-wide estimates." d="Baseline Arabic-language visibility and conversion before any campaign spend." />
       </Chapter>
@@ -193,7 +187,7 @@ export default function Research() {
               <div className="concept">
                 <div className="stage" style={i === 1 ? { padding: 28 } : undefined}>
                   <div className="art">
-                    {i === 0 && <Skyline seed={61} mood="dusk" towerX={0.35} uid="c1" />}
+                    {i === 0 && <Architecture tone="dusk" uid="c1" align="left" />}
                     {i === 1 && <OwnershipArt />}
                     {i === 2 && <Arch uid="c3" />}
                   </div>
@@ -253,7 +247,7 @@ export default function Research() {
 
       {/* 07 */}
       <Chapter n="07" id="competitive" title={<>Competitive <em>landscape.</em></>} lede="No competitor traffic, sales, rankings, budgets or Arabic capabilities are claimed. This is a benchmark framework to complete with the pilot.">
-        <div className="cohort" style={{ marginTop: 0 }}>{competitors.map((c) => <li key={c} style={{ fontFamily: 'var(--f-display), serif', fontSize: 26, fontWeight: 300 }}>{c}</li>)}</div>
+        <div className="cohort" style={{ marginTop: 0 }}>{competitors.map((c) => <li key={c} style={{ fontSize: 20, fontWeight: 600 }}>{c}</li>)}</div>
         <ul className="bench mt-4">{benchmarkDimensions.map((d, i) => <li key={d.t}><i>{String(i + 1).padStart(2, '0')}</i><b>{d.t}</b><span>{d.q}</span></li>)}</ul>
         <Wqa a="Sansiri, SC Asset, Raimon Land, MQDC, AP Thailand, Ananda, AssetWise, SCOPE and Banyan Group are relevant benchmarks." b="Differentiation comes from the whole experience, not any single channel." c="An integrated combination of native Arabic communication, investor education, dedicated campaigns, measurable qualification and commercial coordination." d="Score each benchmark on the eight dimensions with a consistent method." />
       </Chapter>
@@ -293,10 +287,10 @@ function OwnershipArt() {
   const cells = Array.from({ length: 100 }, (_, i) => i);
   return (
     <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative grid of equal units with a share highlighted">
-      <rect width="400" height="500" fill="#101923" />
+      <rect width="400" height="500" fill="#0b1a2f" />
       <rect width="400" height="500" fill="#1b2d42" opacity=".5" />
       <g transform="translate(60 60)">
-        {cells.map((i) => { const x = (i % 10) * 28, y = Math.floor(i / 10) * 28; return <rect key={i} x={x} y={y} width="22" height="22" fill={i < 49 ? '#cdb78f' : 'none'} fillOpacity={i < 49 ? 0.85 : 0} stroke="#cdb78f" strokeOpacity=".4" />; })}
+        {cells.map((i) => { const x = (i % 10) * 28, y = Math.floor(i / 10) * 28; return <rect key={i} x={x} y={y} width="22" height="22" fill={i < 49 ? '#93b4ff' : 'none'} fillOpacity={i < 49 ? 0.85 : 0} stroke="#93b4ff" strokeOpacity=".4" />; })}
       </g>
     </svg>
   );
