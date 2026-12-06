@@ -38,6 +38,9 @@ Uses the existing `float-open` CustomEvent (`detail: 'summary'`). Opening it clo
 ## Content
 Chapters 01–07; nine data groups A–I (expandable, each with a Purpose line); six roadmap stages; ten optional discussion topics (not form fields); "Data Access & Confidentiality" block. No upload form, credential request, PII field, endpoint or tracking. Final CTA links to `/en/partnership#discuss`, https://wadhah.digital/ and https://arabicmarket.asia/. The existing headshot is reused; no new images.
 
+## Editorial note
+Chapter 04 opens with "A Starting Point for Collaboration": the assessment is stated to be preliminary, based on external and public data, with internal knowledge and data still to be incorporated; recommendations may evolve after discovery. The deeper audit remains subject to agreed scope and commercial terms.
+
 ## Validation (local, production build, Playwright)
 - `tsc --noEmit`, `npm run lint`, `npm run build`: clean.
 - Existing suites (functional, interaction, link/panel, floating-control): 0 failures.

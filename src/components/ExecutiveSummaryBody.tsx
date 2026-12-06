@@ -121,6 +121,11 @@ export function ExecutiveSummaryBody({ onClose }: { onClose: () => void }) {
 
           <Chapter n="04" id="xs-4" title="From Initial Research to Comprehensive Audit">
             <h4>{x.research.headline}</h4>
+            <div className="xs-start">
+              <h5>{x.research.startingPoint.title}</h5>
+              {x.research.startingPoint.paragraphs.map((p) => <p key={p}>{p}</p>)}
+              <p className="xs-hl one"><span>{x.research.startingPoint.highlight}</span></p>
+            </div>
             {x.research.paragraphs.map((p) => <p key={p}>{p}</p>)}
             <h5 className="xs-sub5">What the next phase would help us understand</h5>
             <List items={x.research.understand} cols />

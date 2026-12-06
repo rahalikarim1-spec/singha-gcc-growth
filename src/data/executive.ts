@@ -68,9 +68,19 @@ export const capabilityCaveat = 'This is an independent growth partnership. It d
 /* ---------------- 04 ---------------- */
 export const research = {
   headline: 'Building on Preliminary Market Intelligence',
+  startingPoint: {
+    title: 'A Starting Point for Collaboration',
+    paragraphs: [
+      'I have taken the initiative to explore Singha Estate’s business, residential portfolio, digital presence and potential opportunities within the GCC market.',
+      'However, I recognise that an external perspective can only provide part of the picture. Your teams possess valuable internal knowledge, customer insights and commercial experience that I do not yet have access to.',
+      'The observations presented in this proposal should therefore be understood as preliminary findings and strategic hypotheses, rather than definitive conclusions about your current marketing performance.',
+      'With your team’s input and access to relevant historical performance data, I would be able to conduct a much deeper assessment, refine my recommendations and develop a strategy that genuinely reflects your business priorities.',
+    ],
+    highlight: 'My intention is not to arrive with all the answers, but to bring a complementary perspective, specialised expertise and a structured methodology for discovering the right answers together.',
+  },
   paragraphs: [
-    'The research presented throughout this proposal represents an initial external assessment. Its purpose is to identify strategic opportunities, demonstrate a market development methodology and establish a foundation for discussion.',
-    'The next phase would combine more comprehensive external research with Singha Estate’s internal digital and commercial intelligence.',
+    'The research presented throughout this proposal is an initial assessment based on external research and publicly available data. Its purpose is to identify strategic opportunities and demonstrate a market development methodology.',
+    'The next phase would combine more comprehensive external research with Singha Estate’s internal digital and commercial intelligence, and recommendations may evolve as discovery and internal data analysis progress.',
   ],
   understand: ['Existing customer behaviour', 'International acquisition performance', 'Relevant market opportunities', 'Current marketing infrastructure', 'Commercial priorities', 'Customer journey friction', 'Potential growth opportunities'],
   outro: 'The objective is to develop a strategy informed by both external market intelligence and actual business performance.',
