@@ -28,46 +28,50 @@ Status: intermediate visual review. Not the final approved business proposal.
 | `/en/strategy` | Hero | `growth-strategy-hero.webp` (conceptual) |
 | `/en/role` | Hero | `my-role-hero.webp` (conceptual) |
 | `/ar/investor-experience` | Hero | `the-extro-investor-hero.webp` (AI-enhanced reference visual) |
+| `/ar/investor-experience` | `#project` "عنوان يعكس تطلعاتك" | `the-extro-exterior.webp` (project photograph supplied as from the Singha Estate official residential website; **usage approval pending**, see below) |
 
 ## Still to produce
 
 Priority order. Sizes are source dimensions; the site serves responsive variants.
 
-1. **HIGH — `/ar/investor-experience`, section `#project`, headline "عنوان يعكس تطلعاتك"**
-   - Current: generic facade artwork labelled "صورة توضيحية" (not THE EXTRO).
-   - Needed: THE EXTRO exterior. **Official project photography or an official rendering is required; AI is not acceptable.**
-   - 4:5, at least 1600×2000. Suggested file: `the-extro-exterior.webp`.
-   - Desktop: left column of the two-column layout. Mobile: full width above the text.
-
-2. **MEDIUM — `/ar/investor-experience`, section `#bangkok`, headline "بانكوك... حيث يلتقي أسلوب الحياة العصري بفرص جديدة"**
+1. **MEDIUM — `/ar/investor-experience`, section `#bangkok`, headline "بانكوك... حيث يلتقي أسلوب الحياة العصري بفرص جديدة"**
    - Current: abstract dimmed background.
    - Needed: Bangkok lifestyle or location visual. Licensed photography preferred; a conceptual visual is acceptable with an "Illustrative" caption.
    - 16:9, 2560×1440. Suggested file: `bangkok-lifestyle-bg.webp`.
    - Desktop: visual interest on the left, calm space on the right for RTL text. Mobile: subject near the left-centre.
 
-3. **MEDIUM — `/ar/investor-experience/ownership`, `/buying-process`, `/residency` (page headers)**
+2. **MEDIUM — `/ar/investor-experience/ownership`, `/buying-process`, `/residency` (page headers)**
    - Current: abstract dimmed artwork.
    - Needed: one consistent conceptual Bangkok header. Avoid legal-document imagery that could imply advice.
    - 16:9, 2560×1440, cropped to about 3:1 on desktop. Suggested file: `ar-subpage-header.webp`.
 
-4. **MEDIUM — `/en/partnership`, hero "Let's build your next international growth channel."**
+3. **MEDIUM — `/en/partnership`, hero "Let's build your next international growth channel."**
    - Current: abstract SVG. The only English hero without a photograph.
    - Needed: professional workspace or meeting concept matching the My Role hero. Conceptual AI acceptable with an "Illustrative" caption.
    - 16:9, 2560×1440. Suggested file: `partnership-hero.webp`. Subject on the right, dark calm area on the left for text.
 
-5. **LOW — `/ar/investor-experience`, section `#consult`, headline "خطوتك التالية تبدأ باستشارة خاصة"**
+4. **LOW — `/ar/investor-experience`, section `#consult`, headline "خطوتك التالية تبدأ باستشارة خاصة"**
    - Current: abstract dimmed background.
    - Needed: calm consultation or lounge scene. No identifiable advisor. Conceptual acceptable.
    - 16:9, 2560×1440. Suggested file: `consult-bg.webp`.
 
-6. **LOW — `/en`, final call to action "Let's build your next international growth channel."**
+5. **LOW — `/en`, final call to action "Let's build your next international growth channel."**
    - Current: abstract artwork background. Reusing an approved hero is acceptable; no new image strictly required.
 
-7. **LOW — Branded 404 page.** Not an image: the default Next.js 404 is unbranded.
+6. **LOW — Branded 404 page.** Not an image: the default Next.js 404 is unbranded.
+
+## Image sources and approvals
+
+| Asset | Source | Status |
+|---|---|---|
+| `the-extro-exterior.webp` | Supplied by the project owner as an image from the Singha Estate official residential website. The exact page URL was not provided and has not been verified or recorded. 1090×715 source, stored unmodified in composition (re-encoded to WebP, quality 90, no upscaling); the page displays it in a 4:5 crop (4:3 on narrow screens). | **Usage approval to be confirmed by Singha Estate.** Caption on the page: "صورة المشروع – المصدر: Singha Estate"; Management View carries the same note in English. |
+| `the-extro-investor-hero.webp` | AI-enhanced visual inspired by a reference image of THE EXTRO Phayathai–Rangnam. | Labelled "تصور بصري مستوحى من المشروع". Not an official photograph. |
+
+**To do for `the-extro-exterior.webp`:** (1) record the exact source page URL; (2) obtain Singha Estate's written approval to use the image in this proposal; (3) request the highest-resolution original (the current 1090 px width is sharp at 1× but will look soft on high-density screens, and the file must not be artificially upscaled); (4) if approval is refused, restore a labelled placeholder or replace with approved material.
 
 ## Not currently on the site (new sections would be needed)
 
-Interiors, rooftop pool, facilities, lobby, floor plans and a location map have no slot on the Arabic page. Adding them is a content decision. Each requires authentic, developer-approved material (official photography, renderings, floor plans, a location map). Do not generate or insert fictional property photographs.
+Interiors, rooftop pool (partly visible in the exterior photograph), facilities, lobby, floor plans and a location map have no slot on the Arabic page. Adding them is a content decision. Each requires authentic, developer-approved material (official photography, renderings, floor plans, a location map). Do not generate or insert fictional property photographs.
 
 ## Kept as-is (functional or illustrative by design)
 

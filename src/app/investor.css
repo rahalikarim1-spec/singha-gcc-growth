@@ -233,3 +233,8 @@
 }
 .a-hero:has(.a-art.img) h1, .a-hero:has(.a-art.img) .a-lede { text-shadow: 0 1px 18px rgba(4,10,20,.65); }
 @container ar (max-width: 720px) { .a-cap { top: 14px; bottom: auto; inset-inline-end: auto; inset-inline-start: 20px; text-align: left; } }
+
+/* ---- THE EXTRO exterior photograph (#project) ---- */
+.a-fig.photo img { object-fit: cover; object-position: 30% 50%; }
+.a-fig.photo figcaption { padding: 4px 8px; background: rgba(8,19,36,.6); font-size: 11px; }
+@container ar (max-width: 900px) { .a-fig.photo img { object-position: 36% 50%; } }

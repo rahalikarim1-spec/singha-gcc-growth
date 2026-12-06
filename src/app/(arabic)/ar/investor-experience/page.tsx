@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Architecture, Facade } from '@/components/art';
+import { Architecture } from '@/components/art';
 import { Shell, Frame, En } from '@/components/investor/Shell';
 import { SiteNav, SiteFooter } from '@/components/investor/Chrome';
 import { Faq, OwnershipViz, ConsultForm } from '@/components/investor/interactive';
@@ -51,7 +51,13 @@ export default async function InvestorPage({ searchParams }: { searchParams: Pro
               <a className="a-link" href="#consult">تواصل مع مستشار يتحدث العربية<i /></a>
               <p className="a-fine">مشروع مرجعي لأغراض العرض التوضيحي. تتوفر التفاصيل المعتمدة عند التواصل.</p>
             </div>
-            <figure className="a-fig tall"><Facade seed={5} uid="af" /><figcaption>صورة توضيحية</figcaption></figure>
+            <div className="a-figwrap">
+            <figure className="a-fig tall photo">
+              <Image src="/images/the-extro-exterior.webp" alt="مشروع THE EXTRO في بانكوك: منظر جوي ليلي للبرج وحوض السباحة على السطح" fill loading="lazy" sizes="(max-width: 900px) 92vw, 40vw" />
+              <figcaption>صورة المشروع – المصدر: Singha Estate</figcaption>
+            </figure>
+            <En>Project image — source: Singha Estate official residential website. Usage approval to be confirmed by Singha Estate.</En>
+            </div>
           </div>
         </div>
       </Frame>
