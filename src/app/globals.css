@@ -1091,3 +1091,29 @@ body { font-size: 16px; line-height: 1.6; background: var(--porcelain); color: v
 .phead .phead-img.role img { object-position: 82% 50%; }
 .phead:has(.phead-img.role)::after { background: linear-gradient(90deg, rgba(8,19,36,.86) 0%, rgba(8,19,36,.62) 40%, rgba(8,19,36,.12) 68%, rgba(8,19,36,0) 85%), linear-gradient(180deg, rgba(8,19,36,.4), transparent 26%); }
 @media (max-width: 640px) { .phead .phead-img.role img { object-position: 86% 50%; } .phead:has(.phead-img.role)::after { background: linear-gradient(90deg, rgba(8,19,36,.9) 0%, rgba(8,19,36,.8) 60%, rgba(8,19,36,.66) 100%); } }
+
+/* ---- personal branding portrait ---- */
+.posit.has-photo { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.posit.has-photo > :not(.posit-img) { grid-column: 2; }
+.posit .posit-img { grid-column: 1; grid-row: 1 / span 3; width: 84px; height: 84px; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--line); }
+.posit.dark .posit-img { border-color: rgba(255,255,255,.25); }
+.posit.has-photo ul { margin-top: 4px; }
+@media (max-width: 560px) { .posit.has-photo { grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; } .posit .posit-img { width: 64px; height: 64px; } }
+.portrait-fig { margin: 0; max-width: 420px; }
+.portrait-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--midnight); border: 1px solid var(--line); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+@media (max-width: 900px) { .portrait-fig { max-width: 340px; } }
+.fp-head { display: flex; align-items: center; gap: 12px; }
+.fp-head .fp-img { width: 44px; height: 44px; object-fit: cover; object-position: 50% 25%; border: 1px solid var(--line); flex: none; }
+
+/* ---- #demo screenshot ---- */
+.device .screen.shot { aspect-ratio: 1440 / 812; direction: ltr; }
+.device .screen.shot::after { display: none; }
+.device .screen.shot img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* ---- simulator: no horizontal overflow on very narrow screens ---- */
+.sim .scen button { min-width: 0; }
+@media (max-width: 360px) {
+  .sim .scen { flex-direction: column; }
+  .sim .scen button + button { border-left: 0; border-top: 1px solid var(--line-dark); }
+}

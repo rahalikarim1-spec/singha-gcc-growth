@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { profile } from '@/data/profile';
+import { media } from '@/data/media';
 
 export const Arrow = () => <span className="arr" aria-hidden="true" />;
 
@@ -48,9 +50,12 @@ export function Media({ src, alt, art, className = '' }: { src?: string; alt?: s
 }
 
 /** Standard professional positioning block. */
-export function Positioning({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+export function Positioning({ tone = 'light', photo = false }: { tone?: 'light' | 'dark'; photo?: boolean }) {
   return (
-    <div className={`posit ${tone}`}>
+    <div className={`posit ${tone} ${photo ? 'has-photo' : ''}`}>
+      {photo && media.partnerHeadshot.src && (
+        <Image className="posit-img" src={media.partnerHeadshot.src} alt={media.partnerHeadshot.alt} width={96} height={96} sizes="96px" />
+      )}
       <b>{profile.name}</b>
       <span>{profile.role}</span>
       <ul>{profile.positioning.map((x) => <li key={x}>{x}</li>)}</ul>

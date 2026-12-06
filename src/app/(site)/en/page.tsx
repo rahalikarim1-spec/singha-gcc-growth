@@ -169,14 +169,9 @@ export default function Home() {
           </SecHead>
           <Reveal image>
             <div className="device" style={{ maxWidth: 1060, margin: '0 auto' }}>
-              <div className="bar"><i /><i /><i /><span>investor-experience · illustrative Arabic landing page</span></div>
-              <div className="screen">
-                <div className="art"><Architecture tone="dusk" uid="dev" align="left" /></div>
-                <div className="copy">
-                  <small>بانكوك، تايلاند</small>
-                  <b>امتلك عنوانك في قلب بانكوك</b>
-                  <span className="mini">استكشف المشروع</span>
-                </div>
+              <div className="bar"><i /><i /><i /><span>investor-experience · screenshot of the Arabic landing page</span></div>
+              <div className="screen shot">
+                <Image src="/images/demo-arabic-hero-screenshot.webp" alt="Screenshot of the Arabic investor landing page: the headline “امتلك عنوانك في قلب بانكوك”, a project visual and two calls to action." width={1440} height={812} loading="lazy" sizes="(max-width: 1100px) 92vw, 1060px" />
               </div>
             </div>
           </Reveal>
@@ -194,7 +189,7 @@ export default function Home() {
             <Reveal><span className="eyebrow">Why work with Wadhah Belhassen</span></Reveal>
             <Reveal delay={1}><h2 className="display h-lg mt-2">International experience.<br /><em>Native Arabic communication.</em><br />One accountable growth partner.</h2></Reveal>
             <Reveal delay={2}>
-              <div className="mt-3"><Positioning /></div>
+              <div className="mt-3"><Positioning photo /></div>
               <p className="body mt-2">{profile.name} is {profile.role} at {profile.brand}, working across Google Ads, Meta Ads, SEO, GEO, CRO, market research and conversion architecture — in Arabic, English and French — for clients in the GCC, Europe, North Africa and Asia.</p>
               <ul className="expert">{profile.expertise.slice(0, 8).map((e) => <li key={e}>{e}</li>)}</ul>
               <div className="btn-row mt-3">

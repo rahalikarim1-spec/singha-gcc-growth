@@ -19,7 +19,7 @@ export default function Role() {
         <div className="wrap">
           <span className="eyebrow" style={{ color: '#93b4ff' }}>My role &amp; deliverables</span>
           <h1 className="display h-xl" style={{ maxWidth: '20ch' }}>From market intelligence to <em>qualified opportunities.</em></h1>
-          <div className="mt-2"><Positioning tone="dark" /></div>
+          <div className="mt-2"><Positioning tone="dark" photo /></div>
           <p className="lede mt-2">How I would contribute across the complete acquisition journey — and what you would receive.</p>
         </div>
       </header>

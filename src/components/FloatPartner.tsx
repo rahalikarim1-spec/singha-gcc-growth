@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { media } from '@/data/media';
 import { partnershipCentre } from '@/data/commercial';
 
 /** Second floating control (bottom-left): the Partnership Centre. Only one floating panel is open at a time. */
@@ -22,7 +24,7 @@ export function FloatPartner() {
     <div className="fnav fpart" ref={box}>
       {open && (
         <div className="fnav-panel" role="dialog" aria-label="Partnership Centre">
-          <div className="fp-head"><span>Wadhah Belhassen · Arabic Market Asia</span><h3>Partnership Centre</h3></div>
+          <div className="fp-head">{media.partnerHeadshot.src && <Image className="fp-img" src={media.partnerHeadshot.src} alt={media.partnerHeadshot.alt} width={44} height={44} sizes="44px" />}<div><span>Wadhah Belhassen · Arabic Market Asia</span><h3>Partnership Centre</h3></div></div>
           {partnershipCentre.map((p) => (
             <Link key={p.k} href={p.href} onClick={close} className="fp-row"><i>{p.k}</i><span><b>{p.t}</b><small>{p.d}</small></span></Link>
           ))}

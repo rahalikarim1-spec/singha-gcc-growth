@@ -1,6 +1,7 @@
 import { Architecture } from '@/components/art';
 import { Reveal } from '@/components/Reveal';
-import { Btn, TextLink, Media, Positioning } from '@/components/ui';
+import Image from 'next/image';
+import { Btn, TextLink, Positioning } from '@/components/ui';
 import { DocumentPack, RateCardBlock } from '@/components/commercial';
 import { profile } from '@/data/profile';
 import { media } from '@/data/media';
@@ -44,8 +45,11 @@ export default function Partnership() {
             </Reveal>
           </div>
           <Reveal delay={1}>
-            <Media className="portrait-wrap" src={media.partnerPortrait.src} alt={media.partnerPortrait.alt}
-              art={<div className="portrait"><span className="mono">W</span><div><b>{profile.name}</b><span>{profile.role}</span></div></div>} />
+            <figure className="portrait-fig">
+              <div className="portrait-frame">
+                <Image src={media.partnerPortrait.src!} alt={media.partnerPortrait.alt} width={1000} height={1250} loading="lazy" sizes="(max-width: 900px) 92vw, 40vw" />
+              </div>
+            </figure>
             <div className="facts mt-2">{profile.facts.map((f) => <div key={f.l}><span className="num">{f.v}</span><span className="l">{f.l}</span></div>)}</div>
           </Reveal>
         </div>
