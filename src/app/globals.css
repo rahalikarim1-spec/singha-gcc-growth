@@ -1436,3 +1436,10 @@ body { font-size: 16px; line-height: 1.6; background: var(--porcelain); color: v
 }
 @media (max-width: 400px) { body:has(.fpart) .fnav .fnav-btn { font-size: 10.5px; letter-spacing: .02em; gap: 6px; } body:has(.fpart) .fexec-short { font-size: 10.5px; letter-spacing: .02em; } }
 @media (max-width: 359px) { body:has(.fpart) .fnav .fnav-btn, body:has(.fpart) .fexec-short { font-size: 0; } }
+
+/* ---- private wealth estate visual (Section 01 and Engine 02) ---- */
+.ex-fig .frame img.ex-estate { object-fit: cover; object-position: 50% 55%; }
+.ex-engines .eng.e02 .pic img { object-fit: cover; object-position: 50% 58%; }
+.ex-engines .pic .hero-credit { position: absolute; left: 12px; right: 12px; bottom: 8px; z-index: 2; margin: 0; font-size: 10px; }
+.ex-engines .eng.e02 .pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(180deg, rgba(8,19,36,0), rgba(8,19,36,.82)); z-index: 1; pointer-events: none; }
+.ex-engines .pic .hero-credit { color: rgba(255,255,255,.9); line-height: 1.3; }

@@ -81,8 +81,8 @@ export default function CommercialStrategy() {
             </div>
             <Reveal image>
               <figure className="ex-fig">
-                <div className="frame"><ExArt kind="estate" label="Conceptual line illustration of a private residential estate" /></div>
-                <figcaption className="caption">Conceptual illustration of a private estate. Not a rendering of an actual SMYTH’S development.</figcaption>
+                <div className="frame"><Image src="/images/private-wealth-estate.webp" alt="AI-generated conceptual visual of a private luxury estate with an infinity pool at dusk" fill sizes="(max-width: 960px) 92vw, 46vw" className="ex-estate" /></div>
+                <figcaption className="caption">AI-generated conceptual architectural visual. Not an actual SMYTH’S property.</figcaption>
               </figure>
             </Reveal>
           </div>
@@ -189,7 +189,8 @@ export default function CommercialStrategy() {
               <Reveal as="article" key={e.k} delay={i as 0 | 1 | 2} className={`eng e${e.k}`}>
                 <div className="pic">
                   {i === 0 && <Image src="/images/bangkok-executive-hero.webp" alt="Illustrative residential towers with a rooftop pool above a river at dusk" fill loading="lazy" sizes="(max-width: 960px) 92vw, 33vw" />}
-                  {i === 1 && <ExArt kind="estate" label="Conceptual illustration of a private estate" />}
+                  {i === 1 && <Image src="/images/private-wealth-estate.webp" alt="AI-generated conceptual visual of a private luxury estate at dusk" fill loading="lazy" sizes="(max-width: 960px) 92vw, 33vw" />}
+                  {i === 1 && <p className="hero-credit">AI-generated conceptual architectural visual. Not an actual SMYTH’S property.</p>}
                   {i === 2 && <Image src="/images/the-extro-investor-hero.webp" alt="Illustrative aerial view of a Bangkok business district at night" fill loading="lazy" sizes="(max-width: 960px) 92vw, 33vw" />}
                   <span className="tag">{e.tag}</span>
                 </div>
