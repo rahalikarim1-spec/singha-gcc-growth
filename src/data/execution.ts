@@ -1,130 +1,109 @@
 /**
- * Execution Strategy — content for /en/execution-strategy (English only, confidential management content).
+ * Commercial Partnership Strategy — content for /en/execution-strategy (English only).
+ * A personal commercial response to Singha Estate's interest in the SMYTH'S developments.
  * No budgets, fees, commissions, conversion rates, forecasts or guaranteed outcomes appear here.
- * Facts and their status are tracked in docs/internal/EXECUTION-EVIDENCE-REGISTER.md (kept out of version control).
+ * Fact status is tracked in docs/internal/EXECUTION-EVIDENCE-REGISTER.md (git-ignored).
  */
 
-export const exNav = [
-  { id: 'challenge', t: 'The commercial challenge' },
-  { id: 'why', t: 'Why Wadhah Belhassen' },
-  { id: 'thailand', t: 'The Thailand investment case' },
-  { id: 'portfolio', t: 'Portfolio diversification' },
-  { id: 'markets', t: 'Country-specific execution' },
-  { id: 'global', t: 'Global Arabic wealth' },
-  { id: 'engines', t: 'Three acquisition engines' },
-  { id: 'ecosystem', t: 'The acquisition ecosystem' },
-  { id: 'media', t: 'Luxury media and video' },
-  { id: 'resources', t: 'Operational resources' },
-  { id: 'partnership', t: 'Shared accountability' },
-  { id: 'roadmap', t: '180-day roadmap' },
-  { id: 'measurement', t: 'Measurement' },
-  { id: 'vision', t: 'Partnership vision' },
+export const exSections = [
+  { id: 'perspective', k: '01', t: 'My response to SMYTH’S' },
+  { id: 'portfolio', k: '02', t: 'Portfolio diversification' },
+  { id: 'approach', k: '03', t: 'My commercial approach' },
+  { id: 'engines', k: '04', t: 'Three acquisition engines' },
+  { id: 'framework', k: '05', t: 'Shared responsibilities' },
+  { id: 'alignment', k: '06', t: 'Commercial alignment' },
 ] as const;
 
-export const challenge = {
-  single: ['Extremely narrow buyer segment', 'High dependency on individual transactions', 'Limited market validation', 'Long and uncertain sales cycles', 'Restricted lead utilisation', 'Limited flexibility when buyer budgets differ', 'Significant ownership and legal considerations'],
-  diversified: ['Multiple investment capacities', 'Broader qualified demand', 'Multiple acquisition pathways', 'Improved commercial flexibility', 'More meaningful performance data', 'Greater opportunity for long-term market development', 'Reduced dependency on one property category'],
+export const comparison = {
+  single: ['Extremely narrow buyer segment', 'Long and uncertain transaction cycles', 'Limited market validation', 'Restricted use of qualified demand', 'High dependence on individual transactions'],
+  diversified: ['Multiple investment capacities', 'Greater commercial flexibility', 'Broader acquisition opportunities', 'Better market intelligence', 'Sustainable pipeline development'],
 };
 
-export const founder = [
-  { t: 'Dubai — economic and real estate transformation', lead: 'Firsthand experience living and working in Dubai, with direct exposure to:', items: ['The region’s rapid economic development', 'The evolution of the Dubai real estate market', 'International property demand', 'The emergence of luxury developments', 'Changing buyer expectations', 'Multicultural commercial environments', 'Relationship-driven business development'] },
-  { t: 'Qatar — international external sales management', lead: 'Professional experience in external sales management within an international company operating in Qatar:', items: ['Direct commercial communication', 'Business development', 'Customer relationship management', 'Professional interactions with entrepreneurs and business owners', 'Exposure to affluent customers and high-value commercial environments', 'Understanding of regional purchasing behaviour', 'Adapting commercial communication to different customer profiles'] },
-  { t: 'GCC cultural and commercial intelligence', lead: 'Practical understanding of:', items: ['Gulf Arabic dialects', 'Differences between GCC markets', 'Regional business etiquette', 'Professional titles and formal introductions', 'Family business environments', 'Social and commercial relationship dynamics', 'Executive communication', 'Country-specific customer expectations', 'Privacy and trust requirements in high-value transactions'] },
-  { t: 'Digital acquisition engineering', lead: 'Capabilities in:', items: ['Google Ads', 'Meta Ads', 'SEO', 'Conversion Rate Optimisation', 'Funnel strategy', 'Market intelligence', 'Website and landing page development', 'GA4', 'Google Tag Manager', 'CRM integration', 'Performance measurement', 'Creative strategy', 'Marketing automation'] },
+export const ladder = [
+  { k: '01', t: 'Residential Investment', what: 'Condominiums and urban residential properties.', why: 'Market validation, individual investor acquisition and initial commercial performance measurement.', art: 'tower' },
+  { k: '02', t: 'Premium Residences', what: 'High-end condominiums and international second homes.', why: 'Acquisition of affluent individual buyers and families.', art: 'residence' },
+  { k: '03', t: 'Luxury Properties', what: 'Luxury residences and exclusive villas.', why: 'Private buyers seeking architectural quality, lifestyle and privacy.', art: 'villa' },
+  { k: '04', t: 'Ultra-Luxury Private Estates', what: 'SMYTH’S Kaset-Nawamin and SMYTH’S Ramintra.', why: 'Qualified HNWI and UHNWI acquisition.', art: 'estate', flagship: true },
+  { k: '05', t: 'Institutional Opportunities', what: 'Potential bulk acquisitions, hospitality assets, commercial real estate and strategic investment partnerships.', why: 'Development of management-authorised institutional investment opportunities.', art: 'commercial' },
+] as const;
+
+export const pillars = [
+  { t: 'Dubai — Market Transformation', d: 'Firsthand exposure to the region’s real estate growth.' },
+  { t: 'Qatar — International Sales', d: 'External sales with business owners and affluent customers.' },
+  { t: 'Digital Acquisition Engineering', d: 'Commercial understanding turned into measurable acquisition infrastructure.' },
 ];
 
-export const thailandCase = [
-  { t: 'Geographic diversification', d: 'Exposure to Southeast Asia within an internationally diversified property allocation.' },
-  { t: 'Regional connectivity', d: 'Bangkok’s international connections to the Gulf and Asia, to be evidenced with verified route and visitor data before use.' },
-  { t: 'Bangkok’s business environment', d: 'An international business and services centre with a large expatriate and visitor community.' },
-  { t: 'Tourism and hospitality ecosystem', d: 'A mature hospitality sector that supports lifestyle appeal. Tourism is context, not evidence of property transactions.' },
-  { t: 'Healthcare and wellness', d: 'Established private healthcare and wellness infrastructure relevant to family and long-stay lifestyles.' },
-  { t: 'International residential demand', d: 'Foreign buyers are an established part of Thailand’s residential market. Current volumes require verified sources.' },
-  { t: 'Architectural differentiation', d: 'Design-led, low-density private residences offer a proposition distinct from typical high-rise supply.' },
-  { t: 'Developer credibility', d: 'Singha Estate’s listed-developer standing, track record and corporate governance, to be referenced from official investor materials.' },
-  { t: 'Commercial investment opportunities', d: 'Potential residential, hospitality and commercial opportunities, available only where confirmed by management.' },
-];
-export const thailandRisks = [
-  'Foreign property ownership restrictions',
-  'Land ownership limitations',
-  'Leasehold considerations',
-  'Resale liquidity',
-  'Currency risk',
-  'Property operating expenses',
-  'Taxation',
-  'Market fluctuations',
-  'Legal due diligence',
-];
-
-export const tiers = [
-  { k: '01', t: 'Residential Investment', items: ['Condominiums', 'Urban residences', 'Individual investment properties', 'Management-approved properties eligible for foreign acquisition'], purpose: 'Market validation, initial customer acquisition, commercial performance measurement and individual investment opportunities.' },
-  { k: '02', t: 'Premium Residential', items: ['Premium condominiums', 'High-end residences', 'International second homes', 'Family-oriented properties'], purpose: 'Broader participation from affluent individual and family buyers.' },
-  { k: '03', t: 'Luxury Residential', items: ['Luxury residences', 'High-end villas', 'Exclusive residential developments'], purpose: 'Buyers seeking design-led, private residences.' },
-  { k: '04', t: 'Ultra-Luxury Private Estates', items: ['SMYTH’S Kaset-Nawamin', 'SMYTH’S Ramintra'], purpose: 'Qualified high-net-worth and ultra-high-net-worth individuals, private international buyers and affluent families. Flagship tier.', flagship: true },
-  { k: '05', t: 'Institutional Investment Opportunities', items: ['Bulk property acquisitions', 'Hospitality assets', 'Commercial real estate', 'Corporate investment opportunities', 'Strategic joint ventures'], purpose: 'Management-approved opportunities only. Not presented as currently available unless confirmed by management.' },
-];
-export const tierLogic = ['Capture different purchasing capacities', 'Match prospects with appropriate products', 'Reduce the loss of commercially relevant leads', 'Test different acquisition channels', 'Identify actual demand by price category', 'Generate better market intelligence', 'Build a sustainable sales pipeline'];
-
-export const countries = [
-  { c: 'Saudi Arabia', cities: 'Riyadh · Jeddah · Al Khobar · Dammam · Dhahran', focus: ['International property buyers', 'Business owners', 'Family enterprises', 'Private wealth', 'International investment diversification', 'Institutional partnerships'] },
-  { c: 'United Arab Emirates', cities: 'Dubai · Abu Dhabi · Sharjah', focus: ['International entrepreneurs', 'Private wealth networks', 'Family offices', 'Arabic-speaking international residents', 'International real estate investors', 'Corporate partnerships'] },
-  { c: 'Qatar', cities: 'Doha · Lusail · Al Rayyan', focus: ['Private wealth', 'High-value residential demand', 'Relationship-based business development', 'International property investment', 'Family business networks'] },
-  { c: 'Kuwait', cities: 'Kuwait City and relevant surrounding commercial areas', focus: ['Familiarity with Thailand', 'International residential investment', 'Family lifestyle', 'Luxury property', 'Professional and business networks'] },
-  { c: 'Oman', cities: 'Muscat and relevant business centres', focus: ['Individual residential investment', 'International property demand', 'Commercial market testing', 'Business partnerships'] },
-  { c: 'Bahrain', cities: 'Manama and relevant commercial centres', focus: ['Financial services', 'Corporate investment', 'Private wealth networks', 'Family enterprises'] },
-];
-export const countryNeeds = ['Local market intelligence', 'Country-specific search demand', 'Cultural localisation', 'Distinct customer motivations', 'Relevant media channels', 'Country-specific commercial partnerships', 'Appropriate acquisition channels'];
+/** City positions are plotted to scale (equirectangular). Borders are intentionally omitted. */
+export const gulf = [
+  { c: 'Saudi Arabia', city: 'Riyadh', lon: 46.72, lat: 24.71, d: 'Private wealth and business owners.', dx: -14, dy: 8, a: 'end' },
+  { c: 'United Arab Emirates', city: 'Dubai', lon: 55.3, lat: 25.2, d: 'Entrepreneurs and family offices.', dx: 16, dy: -10, a: 'start' },
+  { c: 'Qatar', city: 'Doha', lon: 51.53, lat: 25.29, d: 'Relationship-driven private wealth.', dx: 14, dy: 22, a: 'start' },
+  { c: 'Kuwait', city: 'Kuwait City', lon: 47.98, lat: 29.38, d: 'Thailand familiarity.', dx: 16, dy: 6, a: 'start' },
+  { c: 'Oman', city: 'Muscat', lon: 58.41, lat: 23.59, d: 'Targeted market validation.', dx: -14, dy: 28, a: 'end' },
+  { c: 'Bahrain', city: 'Manama', lon: 50.58, lat: 26.23, d: 'Financial and corporate networks.', dx: -14, dy: -10, a: 'end' },
+] as const;
 
 export const clusters = [
-  { t: 'GCC core markets', p: 'Saudi Arabia · United Arab Emirates · Qatar · Kuwait · Bahrain · Oman' },
-  { t: 'European wealth and business centres', p: 'London · Paris · Geneva · Zurich · Monaco · Frankfurt' },
-  { t: 'North American business centres', p: 'New York · Miami · Houston · Los Angeles · Toronto' },
-  { t: 'Asian business centres', p: 'Singapore · Kuala Lumpur · Bangkok · Hong Kong' },
+  { t: 'GCC core markets', p: 'Saudi Arabia · UAE · Qatar · Kuwait · Oman · Bahrain' },
+  { t: 'European wealth and business centres', p: 'London · Paris · Geneva · Zurich' },
+  { t: 'North American business centres', p: 'New York · Miami · Los Angeles · Toronto' },
+  { t: 'Asian business hubs', p: 'Singapore · Kuala Lumpur · Bangkok · Hong Kong' },
 ];
-export const prioritise = ['Purchasing intent', 'Investment capacity', 'Product suitability', 'Legal eligibility', 'Commercial qualification', 'Measurable acquisition performance'];
 
 export const engines = [
-  { k: '01', t: 'B2C Residential Acquisition', target: 'Individual buyers and residential property investors across different investment capacities.', products: ['Condominiums', 'Premium residences', 'Management-approved residential developments'], channels: ['Google Search', 'Meta Ads', 'SEO', 'Arabic landing pages', 'Video content', 'CRM nurturing', 'Approved communication channels'], goals: ['Qualified buyer demand', 'Market validation', 'Qualified appointments', 'Property viewings', 'Commercial pipeline development'] },
-  { k: '02', t: 'Private Wealth Acquisition', target: 'Qualified HNWIs, UHNWIs, international entrepreneurs and affluent private clients. Flagship: SMYTH’S and other approved luxury developments.', products: [], channels: ['Premium architectural content', 'Luxury real estate media', 'Professional video production', 'Selected influencer collaborations', 'Luxury hospitality partnerships', 'Concierge partnerships', 'International real estate networks', 'Authorised business introductions', 'Private consultation experiences'], goals: ['High-quality private inquiries', 'Qualified purchasing capacity', 'Private consultations', 'Property viewing opportunities', 'Qualified offers and sales pipeline'] },
-  { k: '03', t: 'Institutional B2B Development', target: 'Family offices, real estate investment companies, corporate investment departments, hospitality investment organisations, private equity organisations, institutional asset managers and strategic investment partners.', products: [], channels: ['Account-Based Marketing', 'LinkedIn Sales Navigator', 'Corporate intelligence', 'Executive outreach', 'Professional business introductions', 'Management-approved investment presentations', 'International business events', 'Institutional partnership development'], goals: [] },
+  {
+    k: '01', tag: 'B2C', t: 'Residential Acquisition',
+    target: 'Individual property buyers and investors across different investment capacities.',
+    products: 'Condominiums, premium residences and approved residential properties.',
+    exec: ['Google Ads', 'Meta Ads', 'Arabic landing pages', 'SEO', 'Video content', 'CRM qualification and nurturing'],
+    goal: 'Generate qualified residential demand and develop measurable sales opportunities.',
+    journey: ['Search & Discovery', 'Arabic Experience', 'Qualification', 'Sales Coordination'],
+  },
+  {
+    k: '02', tag: 'HNWI & UHNWI', t: 'Private Wealth Acquisition',
+    target: 'Qualified high-net-worth individuals, international entrepreneurs and affluent private buyers.',
+    products: 'SMYTH’S and other approved luxury developments.',
+    exec: ['Premium architectural media', 'Cinematic video', 'Selected influencer partnerships', 'International luxury networks', 'Concierge partnerships', 'Authorised private introductions', 'Personalised Arabic communication'],
+    goal: 'Develop high-quality private consultations, qualified property viewings and commercial opportunities.',
+    journey: ['Trust & Discovery', 'Private Engagement', 'Qualification', 'Exclusive Property Experience'],
+  },
+  {
+    k: '03', tag: 'B2B', t: 'Institutional Business Development',
+    target: 'Family offices, real estate investment companies, corporate investment departments and strategic institutional partners.',
+    products: '',
+    exec: ['Account-Based Marketing', 'Corporate intelligence', 'LinkedIn Sales Navigator', 'Executive outreach', 'Management-approved investment presentations', 'Professional business introductions'],
+    goal: 'Develop institutional relationships and identify strategic transaction opportunities approved by Singha Estate.',
+    journey: ['Target Institutions', 'Executive Engagement', 'Management Introduction', 'Corporate Evaluation'],
+  },
+] as const;
+export const engineNote = 'Institutional activities require a separate approved mandate. No existing institutional interest or investment authorisation is implied.';
+export const foundation = ['Market Intelligence', 'Arabic Content', 'Digital Acquisition', 'CRM', 'Commercial Qualification', 'Analytics', 'Continuous Optimisation'];
+
+export const bring = ['GCC and global Arabic market intelligence', 'International market development strategy', 'Country-specific customer acquisition', 'Arabic communication and localisation', 'Digital acquisition infrastructure and campaign optimisation', 'Creative direction and performance measurement'];
+export const provide = ['Diversified property portfolio with confirmed inventory and pricing', 'Suitable foreign ownership arrangements', 'Advertising, creative production and media resources', 'Technology, CRM and internal sales coordination', 'Executive sponsorship and legal authorisation'];
+export const stages = [
+  { k: '01', t: 'Commercial Alignment', d: 'Portfolio, roles and legal framework.' },
+  { k: '02', t: 'Infrastructure', d: 'Arabic experiences, CRM, measurement.' },
+  { k: '03', t: 'Market Activation', d: 'Country campaigns and approved B2B.' },
+  { k: '04', t: 'Optimisation & Expansion', d: 'Review and controlled expansion.' },
 ];
-export const instProcess = ['Target Account Research', 'Executive Engagement', 'Management Introduction', 'Corporate Evaluation', 'NDA and Data Room', 'Due Diligence', 'Negotiation'];
+export const metrics = ['Qualified Opportunities', 'Private Consultations', 'Property Viewings', 'Institutional Meetings', 'Sales Pipeline'];
 
-export const chain = ['Market Intelligence', 'Country-Specific Segmentation', 'Content and Creative Production', 'Digital Acquisition and Business Development', 'Arabic Customer Experiences', 'CRM and Qualification', 'Sales Coordination', 'Commercial Pipeline', 'Measurement and Optimisation'];
-export const capabilitiesList = ['Google Ads', 'Meta Ads', 'YouTube', 'SEO', 'Arabic Landing Pages', 'Creative Production', 'Content Localisation', 'Influencer Marketing', 'Business Intelligence', 'CRM', 'Analytics', 'Offline Conversion Measurement', 'Marketing Automation'];
-export const toolsList = ['Google Keyword Planner', 'Google Trends', 'Semrush', 'Ahrefs', 'LinkedIn Sales Navigator', 'Management-approved business intelligence tools', 'GA4', 'Google Tag Manager', 'Approved CRM infrastructure', 'WhatsApp Business', 'Corporate reporting tools'];
-
-export const mediaThemes = ['Architectural identity', 'Property design', 'Lifestyle and privacy', 'Family-oriented experiences', 'International investment fundamentals', 'Developer credibility', 'Transparent ownership information', 'Property location and accessibility', 'Verified property specifications', 'Personalised property discovery'];
-export const mediaFormats = ['Cinematic property films', 'Professional photography', 'Property walkthroughs', 'Short-form vertical videos', 'Native Arabic voice-over', 'Executive interviews', 'Educational content', 'Investor brochures', 'Private property presentations'];
-export const creators = ['Luxury real estate', 'Architecture', 'Interior design', 'International business', 'Investment education', 'Premium travel', 'Luxury lifestyle'];
-
-export const resources = [
-  { t: 'Product and commercial', items: ['Access to a diversified property portfolio', 'Confirmed inventory', 'Current pricing', 'Property specifications', 'Approved ownership structures', 'Verified property information', 'Sales documentation'] },
-  { t: 'Marketing', items: ['Dedicated advertising capacity', 'Professional photography', 'Video production', 'Video editing', 'Creative production', 'Arabic localisation', 'Influencer partnerships', 'International media access'] },
-  { t: 'Technology', items: ['Market intelligence tools', 'Business intelligence tools', 'CRM access', 'Analytics infrastructure', 'Landing page development resources', 'Corporate communication channels'] },
-  { t: 'Business development', items: ['Internal sales coordination', 'Management support', 'Corporate introductions', 'Institutional opportunity information', 'Legal support', 'Appropriate professional authorisation'] },
-  { t: 'Governance', items: ['Executive sponsorship', 'Clear responsibilities', 'Defined approval processes', 'Operational authority', 'Performance reporting', 'Regular commercial reviews'] },
+export const questions = [
+  { k: '01', t: 'Property Portfolio', q: 'Would Singha Estate be open to extending the acquisition scope beyond SMYTH’S to include a diversified portfolio of condominiums, premium residences and other properties suitable for international buyers?' },
+  { k: '02', t: 'Market Development', q: 'Do you envision this collaboration primarily as a buyer acquisition initiative for specific developments, or as the development of a dedicated commercial acquisition channel for the GCC and global Arabic-speaking markets?' },
+  { k: '03', t: 'Institutional Opportunities', q: 'Would Singha Estate be open to developing strategic relationships with family offices, investment companies and institutional partners, where relevant opportunities exist within its corporate portfolio?' },
+  { k: '04', t: 'Operational Resources', q: 'What level of marketing investment, creative production, technology, internal sales coordination and executive support could Singha Estate allocate to this initiative?' },
+  { k: '05', t: 'Legal & Commercial Framework', q: 'What professional and commercial structure would Singha Estate consider for this collaboration, and which property categories and ownership arrangements could be offered to international buyers?' },
 ];
 
-export const responsibilities = {
-  ama: ['International market development strategy', 'GCC market intelligence', 'Global Arabic market research', 'Country-specific acquisition planning', 'Arabic communication and localisation', 'Acquisition system development', 'Digital campaign strategy', 'Creative direction', 'Performance optimisation', 'Technology and analytics coordination', 'Approved business development activities', 'Customer qualification and communication within the legally permitted scope'],
-  singha: ['Approved product portfolio', 'Current inventory and pricing', 'Property documentation', 'Ownership eligibility', 'Corporate approvals', 'Marketing and operational resources', 'Internal sales coordination', 'Property viewings', 'Commercial negotiation', 'Legal due diligence', 'Contracts', 'Payment processing', 'Final transaction closing'],
-  shared: ['Customer acquisition', 'Lead quality', 'Qualified opportunities', 'Sales pipeline development', 'Market validation', 'Commercial performance', 'Long-term market expansion'],
-  legal: ['A clearly defined professional mandate', 'Corporate legal review', 'Appropriate employment or consultancy arrangements', 'Valid work authorisation where required', 'Compliance with foreign ownership regulations', 'Compliance with applicable brokerage restrictions', 'Separate authorisation for institutional investment activities', 'An agreed commercial structure'],
+/** Executive Summary variant for this page only. */
+export const execSummary = {
+  points: [
+    { k: '01', t: 'SMYTH’S is the flagship', d: 'The highest tier of a wider portfolio, not the commercial limitation of the strategy.' },
+    { k: '02', t: 'A diversified portfolio is required', d: 'Five tiers, from residential investment to institutional opportunities, so qualified prospects are not lost when budgets differ. Only confirmed inventory with suitable ownership arrangements enters the programme.' },
+    { k: '03', t: 'Three acquisition engines', d: 'Residential (B2C), Private Wealth (HNWI and UHNWI) and Institutional (B2B), on one shared commercial infrastructure.' },
+    { k: '04', t: 'Shared resources and responsibilities', d: 'Arabic Market Asia leads strategy, acquisition and optimisation. Singha Estate holds portfolio, pricing, viewings, negotiation, contracts and closing.' },
+    { k: '05', t: 'Five alignment questions', d: 'Portfolio, market development, institutional opportunities, operational resources, and legal and commercial framework.' },
+  ],
 };
-
-export const phases = [
-  { k: '01', t: 'Commercial Alignment', d: 'Days 1–15', items: ['Confirm product portfolio', 'Confirm available inventory', 'Define approved customer segments', 'Establish responsibilities', 'Review ownership and professional legal requirements', 'Confirm operational resources', 'Agree commercial objectives'] },
-  { k: '02', t: 'Infrastructure Development', d: 'Days 16–30', items: ['Develop Arabic acquisition architecture', 'Establish approved CRM workflows', 'Prepare conversion tracking', 'Develop creative and video requirements', 'Prepare country-specific campaigns', 'Develop institutional account research'] },
-  { k: '03', t: 'Market Activation', d: 'Days 31–60', items: ['Activate approved acquisition channels', 'Launch initial country-specific campaigns', 'Begin approved residential and private wealth acquisition', 'Initiate authorised institutional business development', 'Establish baseline performance data'] },
-  { k: '04', t: 'Commercial Optimisation', d: 'Days 61–90', items: ['Evaluate customer quality', 'Refine acquisition channels', 'Optimise landing pages', 'Improve qualification processes', 'Review sales feedback', 'Identify commercially relevant market segments', 'Develop qualified commercial opportunities'] },
-  { k: '05', t: 'Controlled Expansion', d: 'Days 91–180', items: ['Scale validated channels', 'Expand approved property categories', 'Develop additional business partnerships', 'Activate selected international Arabic-speaking markets', 'Review performance with management', 'Evaluate long-term expansion opportunities'] },
-];
-
-export const measures = {
-  diag: ['CTR', 'CPC', 'Landing Page Conversion Rate', 'Cost per Lead'],
-  commercial: ['Sales Qualified Leads', 'Cost per Qualified Opportunity', 'Qualified Appointments', 'Private Consultations', 'Property Viewings', 'Commercial Offers', 'Qualified Pipeline Value', 'Attributed Transactions'],
-  inst: ['Qualified Target Accounts', 'Executive Engagement', 'Management Introductions', 'Commercial Discussions', 'Due Diligence Progression', 'Institutional Pipeline Value'],
-};
-
-export const foundations = ['Portfolio Diversification', 'GCC Cultural Intelligence', 'Acquisition Engineering', 'Global Private Wealth', 'Institutional Business Development'];

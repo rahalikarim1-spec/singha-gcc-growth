@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { media } from '@/data/media';
 import { profile } from '@/data/profile';
 import * as x from '@/data/executive';
+import * as e from '@/data/execution';
 
 const Dot = () => <span className="xs-dot" aria-hidden="true" />;
 const List = ({ items, cols }: { items: readonly string[]; cols?: boolean }) => (
@@ -18,7 +19,8 @@ const Chapter = ({ n, id, title, children }: { n: string; id: string; title: str
   </section>
 );
 
-export function ExecutiveSummaryBody({ onClose }: { onClose: () => void }) {
+export function ExecutiveSummaryBody({ onClose, variant }: { onClose: () => void; variant?: 'commercial' }) {
+  const commercial = variant === 'commercial';
   const panel = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -64,7 +66,7 @@ export function ExecutiveSummaryBody({ onClose }: { onClose: () => void }) {
         <header className="xs-head">
           <div className="xs-head-row">
             <div>
-              <p className="xs-eyebrow">Strategic Conclusion</p>
+              <p className="xs-eyebrow">{commercial ? 'Commercial Partnership Strategy' : 'Strategic Conclusion'}</p>
               <h2 id="xs-title">Executive Summary</h2>
             </div>
             <button ref={closeBtn} type="button" className="xs-close" onClick={onClose} aria-label="Close Executive Summary">
@@ -72,16 +74,32 @@ export function ExecutiveSummaryBody({ onClose }: { onClose: () => void }) {
             </button>
           </div>
           <nav className="xs-chips" aria-label="Chapters">
-            {x.execChapters.map((c) => <button key={c.id} type="button" onClick={() => jump(c.id)}><b>{c.k}</b> {c.short}</button>)}
+            {commercial
+              ? e.execSummary.points.map((c) => <button key={c.k} type="button" onClick={() => jump(`xc-${c.k}`)}><b>{c.k}</b> {c.t.split(' ').slice(0, 2).join(' ')}</button>)
+              : x.execChapters.map((c) => <button key={c.id} type="button" onClick={() => jump(c.id)}><b>{c.k}</b> {c.short}</button>)}
           </nav>
         </header>
 
         <div className="xs-scroll" ref={scroller}>
           <div className="xs-intro">
-            <p className="xs-sub">From strategic opportunity to collaborative growth.</p>
-            <span className="xs-tag">Preliminary Business Proposal</span>
+            <p className="xs-sub">{commercial ? 'From SMYTH’S to Global Arabic Market Development.' : 'From strategic opportunity to collaborative growth.'}</p>
+            <span className="xs-tag">{commercial ? 'Prepared for Singha Estate Management' : 'Preliminary Business Proposal'}</span>
           </div>
 
+          {commercial && (
+            <>
+              {e.execSummary.points.map((c) => (
+                <Chapter key={c.k} n={c.k} id={`xc-${c.k}`} title={c.t}><p>{c.d}</p></Chapter>
+              ))}
+              <div className="xs-cta">
+                <h4>Your perspective.</h4>
+                <p>Five questions to define the scope, structure and direction of our collaboration.</p>
+                <a className="btn btn-light xs-btn" href="#alignment" onClick={(ev) => { ev.preventDefault(); onClose(); setTimeout(() => document.getElementById('alignment')?.scrollIntoView({ behavior: 'auto' }), 80); }}>Go to the five questions<span className="arr" aria-hidden="true" /></a>
+              </div>
+            </>
+          )}
+          {!commercial && (
+            <>
           <Chapter n="01" id="xs-1" title="The Strategic Opportunity">
             <h4>{x.opportunity.headline}</h4>
             {x.opportunity.paragraphs.map((p) => <p key={p}>{p}</p>)}
@@ -202,6 +220,8 @@ export function ExecutiveSummaryBody({ onClose }: { onClose: () => void }) {
               </div>
             </div>
           </Chapter>
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -100,8 +100,9 @@ export function ExecutiveSummary() {
         </svg>
         <span className="fexec-tip" aria-hidden="true">Executive Summary</span>
         <span className="fexec-label" aria-hidden="true">Executive Summary</span>
+        <span className="fexec-short" aria-hidden="true">Summary</span>
       </button>
-      {open && <Body onClose={() => close(true)} />}
+      {open && <Body onClose={() => close(true)} variant={path.replace(/\/$/, '') === '/en/execution-strategy' ? 'commercial' : undefined} />}
     </>
   );
 }

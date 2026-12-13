@@ -9,7 +9,7 @@ const links = [
   { href: '/en/strategy', label: 'Growth Strategy', k: '03' },
   { href: '/en/role', label: 'My Role', k: '04' },
   { href: '/ar/investor-experience', label: 'Investor Experience', k: '05' },
-  { href: '/en/execution-strategy', label: 'Execution Strategy', k: '06' },
+  { href: '/en/execution-strategy', label: 'Commercial Strategy', k: '06' },
   { href: '/en/partnership', label: 'Partnership', k: '07' },
 ];
 
