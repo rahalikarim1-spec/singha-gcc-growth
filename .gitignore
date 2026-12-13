@@ -7,3 +7,6 @@ next-env.d.ts
 .vercel
 shots
 AGENTS.md
+
+# Confidential internal working notes (never commit to the public repository)
+docs/internal/

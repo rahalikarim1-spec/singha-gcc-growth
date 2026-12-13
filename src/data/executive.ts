@@ -3,7 +3,7 @@
  * Preliminary business proposal copy. No figures, prices, forecasts or citations are introduced here.
  */
 
-export const execRoutes = ['/en', '/en/research', '/en/strategy', '/en/role', '/en/partnership'] as const;
+export const execRoutes = ['/en', '/en/research', '/en/strategy', '/en/role', '/en/partnership', '/en/execution-strategy'] as const;
 
 export const execChapters = [
   { id: 'xs-1', k: '01', short: 'Opportunity' },

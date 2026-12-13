@@ -40,6 +40,7 @@ export default function Home() {
           <div className="btn-row mt-3">
             <Btn href="#question" variant="light">Explore the Opportunity</Btn>
             <Link className="link" href="/ar/investor-experience">View Investor Experience<span className="arr" /></Link>
+            <Link className="link" href="/en/execution-strategy">View the Execution Strategy<span className="arr" /></Link>
           </div>
           <div className="hero-foot">
             <div className="byline"><b>{profile.name}</b><span>{profile.role} · Based in Thailand · {profile.brand}</span></div>

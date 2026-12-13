@@ -6,7 +6,7 @@ import { useView } from './investor/ViewContext';
 
 const pages: [string, string, string][] = [
   ['Overview', '/en', '01'], ['Market Intelligence', '/en/research', '02'], ['Growth Strategy', '/en/strategy', '03'],
-  ['My Role & Deliverables', '/en/role', '04'], ['Investor Experience', '/ar/investor-experience', '05'], ['Partnership', '/en/partnership', '06'], ['Next Step / Contact', '/en/partnership#discuss', '07'],
+  ['My Role & Deliverables', '/en/role', '04'], ['Investor Experience', '/ar/investor-experience', '05'], ['Execution Strategy', '/en/execution-strategy', '06'], ['Partnership', '/en/partnership', '07'], ['Next Step / Contact', '/en/partnership#discuss', '08'],
 ];
 
 const jumps: Record<string, [string, string][]> = {
@@ -15,6 +15,7 @@ const jumps: Record<string, [string, string][]> = {
   '/en/strategy': [['Awareness Gap', 'awareness'], ['Two Engines', 'engines'], ['Segments', 'segments'], ['Demand Capture', 'capture'], ['Demand Creation', 'creation'], ['Conversion', 'journey'], ['Measurement', 'measurement'], ['90-Day Pilot', 'pilot']],
   '/en/role': [['My Role', 'role'], ['Collaboration', 'collab'], ['Services', 'services'], ['Deliverables', 'deliverables'], ['Next step', 'next']],
   '/en/partnership': [['Credentials', 'credentials'], ['Commercial framework', 'commercial'], ['Discovery', 'discovery'], ['Research evidence', 'evidence'], ['Business consultation', 'discuss'], ['Contact', 'contact']],
+  '/en/execution-strategy': [['Commercial challenge', 'challenge'], ['Why Wadhah Belhassen', 'why'], ['Thailand case', 'thailand'], ['Portfolio', 'portfolio'], ['GCC markets', 'markets'], ['Global Arabic wealth', 'global'], ['Acquisition engines', 'engines'], ['Ecosystem', 'ecosystem'], ['Luxury media', 'media'], ['Resources', 'resources'], ['Accountability', 'partnership'], ['180-day roadmap', 'roadmap'], ['Measurement', 'measurement'], ['Vision', 'vision']],
   investor: [['Hero', 'top'], ['Ownership', 'ownership'], ['Residency', 'residency'], ['Buying Process', 'process'], ['FAQ', 'faq'], ['Consultation', 'consult']],
 };
 
